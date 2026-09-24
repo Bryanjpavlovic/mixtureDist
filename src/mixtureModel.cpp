@@ -379,6 +379,9 @@ void mixtureModel::E_step(const vector<vector<double> >& obs, vector<double>& ob
     }
     for (int i = 0; i < n_sites; ++i){
         if (obs_weights[i] == 0.0){
+            for (int j = 0; j < n_components; ++j){
+                this->responsibility_matrix[i][j] = 0.0;
+            }
             continue;
         }
         double rowsum = 0;
@@ -883,7 +886,7 @@ double mixtureModel::compute_loglik(const vector<vector<double> >& obs, vector<d
                 row_sum += pow(2, ll_row[j] - ll_row_max);
             }
         }
-        loglik += log2(row_sum) + ll_row_max;
+        loglik += obs_weights[i] * (log2(row_sum) + ll_row_max);
         if (isinf(loglik)){
             fprintf(stderr, "LL inf\n");
             fprintf(stderr, "row sum %f\n", row_sum);
