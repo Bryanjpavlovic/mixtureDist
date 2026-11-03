@@ -46,6 +46,7 @@ class mixtureModel{
         float loglik;
         float bic;
         float aic;
+        float entropy;
         double** responsibility_matrix;
         
         // Constructor 
@@ -108,6 +109,10 @@ class mixtureModel{
         void compute_probs(const std::vector<std::vector<double> >& obs);
 
         bool rm_component(int idx);
+        bool add_component(mixtureDist& d);
+
+        std::vector<int> rm_correlated_components(std::set<int>& protect);
+        std::vector<int> rm_correlated_components(double cutoff, std::set<int>& protect);
         std::vector<int> rm_correlated_components(double cutoff=0.0);
         double corr(int i, int j);
 

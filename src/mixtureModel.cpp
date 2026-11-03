@@ -30,6 +30,7 @@ void mixtureModel::init(vector<mixtureDist>& dists_init,
     this->dists = dists_init; 
     this->aic = 0.0;
     this->bic = 0.0;
+    this->entropy = 0.0;
     this->loglik = 0.0;
     this->weights = weights;
     
@@ -92,6 +93,7 @@ mixtureModel::mixtureModel(){
     this->n_obs = -1;
     this->aic = 0.0;
     this->bic = 0.0;
+    this->entropy = 0.0;
     this->loglik = 0.0;
     this->delta_thresh = 0.1;
     this->maxits = 1000;
@@ -120,6 +122,7 @@ mixtureModel::mixtureModel(const mixtureModel& m){
     this->loglik = m.loglik;
     this->bic = m.bic;
     this->aic = m.aic;
+    this->entropy = m.entropy;
     this->delta_thresh = m.delta_thresh;
     this->maxits = m.maxits;
     this->assignments = m.assignments;
@@ -846,6 +849,8 @@ double mixtureModel::compute_loglik(const vector<vector<double> >& obs, vector<d
     
     bool one_component = n_components_pos == 1;
     
+    entropy = 0.0;
+
     for (int i = 0; i < obs.size(); ++i){
         if (obs_weights[i] == 0.0){
             continue;
@@ -857,6 +862,10 @@ double mixtureModel::compute_loglik(const vector<vector<double> >& obs, vector<d
             if (this->weights[j] > 0){
                 if (!one_component){
                     ll_row[j] += log2(this->weights[j]);
+                    double p = responsibility_matrix[i][j];
+                    if (p > 0.0){
+                        entropy -= p * log2(p);
+                    }
                 }
                 ll_row[j] += this->dists[j].loglik( obs[i] );
                 if (isinf(ll_row[j]) || isnan(ll_row[j])){
@@ -917,6 +926,25 @@ void mixtureModel::compute_bic(long int n_obs){
     this->aic = 2.0 * (float)n_params - 2.0 * (this->loglik / log2(exp(1)));
 }
 
+bool mixtureModel::add_component(mixtureDist& d){
+    
+    dists.push_back(d);
+    n_components++;
+    weights.push_back(0.0);
+
+    // Equalize weights
+    for (int j = 0; j < n_components; ++j){
+        weights[j] = 1.0/(double)n_components;
+    }
+
+    if (n_obs > 0 && responsibility_matrix != NULL){
+        free_responsibility_matrix();
+        n_obs = -1;
+        responsibility_matrix = NULL;
+    }
+    
+    return true;
+}
 
 bool mixtureModel::rm_component(int idx){
     if (idx < 0 || idx > n_components-1){
@@ -926,7 +954,6 @@ bool mixtureModel::rm_component(int idx){
     int i = 0;
     vector<mixtureDist>::iterator d = dists.begin();
     vector<double>::iterator w = weights.begin();
-    double wsum = 0.0;
     while (i <= idx){
         if (i == idx){
             dists.erase(d);
@@ -935,10 +962,14 @@ bool mixtureModel::rm_component(int idx){
         }
         else{
             ++d;
-            wsum += *w;
             ++w;
         }
         ++i;
+    }
+    
+    double wsum = 0.0;
+    for (vector<double>::iterator w = weights.begin(); w != weights.end(); ++w){
+        wsum += *w;
     }
 
     // Re-distribute weights
@@ -1020,6 +1051,15 @@ double mixtureModel::corr(int i, int j){
 }
 
 std::vector<int> mixtureModel::rm_correlated_components(double cutoff){
+    set<int> p;
+    return rm_correlated_components(cutoff, p);
+}
+
+std::vector<int> mixtureModel::rm_correlated_components(set<int>& p){
+    return rm_correlated_components(0.0, p);
+}
+
+std::vector<int> mixtureModel::rm_correlated_components(double cutoff, set<int>& protect){
     if (n_obs == -1 || responsibility_matrix == NULL){    
         fprintf(stderr, "ERROR: must initialize & fit data first\n");
         exit(1);
@@ -1029,105 +1069,152 @@ std::vector<int> mixtureModel::rm_correlated_components(double cutoff){
     
     // Remove 0-weight components
     for (int j = 0; j < weights.size(); ++j){
-        if (weights[j] == 0.0){
+        if (weights[j] == 0.0 && protect.find(j) == protect.end()){
             comp_rm.push_back(j);
         }
     }
     for (vector<int>::reverse_iterator it = comp_rm.rbegin(); it != comp_rm.rend(); ++it){
-        rm_component(*it);
-    }
-
-    map<pair<int, int>, double> corr_num;
-    map<int, double> corr_denom;
-    for (int i = 0; i < weights.size(); ++i){
-        corr_denom.insert(make_pair(i, 0.0));
-        for (int j = i + 1; j < weights.size(); ++j){
-            corr_num.insert(make_pair(make_pair(i,j), 0.0));
-        }
-    }
-    
-    for (int i = 0; i < n_obs; ++i){
-        double w = 1.0;
-        /*
-        if (weights_global.size() > 0){
-            w = weights_global[i];
-        }
-        */
-        for (int j = 0; j < weights.size(); ++j){
-            double elt1 = pow(responsibility_matrix[i][j] - weights[j], 2);
-            corr_denom[j] += w * elt1;
-            for (int k = j + 1; k < weights.size(); ++k){
-                pair<int, int> key = make_pair(j,k);
-                double elt2 = (responsibility_matrix[i][j] - weights[j]) * 
-                    (responsibility_matrix[i][k] - weights[k]);
-                corr_num[key] += w * elt2;
-            }
-        }
-    }
-    /*
-    if (component_weights.size() > 0){
-        for (map<int, double>::iterator cd = corr_denom.begin(); cd != corr_denom.end(); ++cd){
-            cd->second /= weightsum;
-        }
-    }
-    */
-    double wsum = 1.0;
-    /*
-    if (component_weights.size() > 0){
-        wsum = weightsum;
-    }
-    */
-    // Track maximum sum of positive correlations per component in which
-    // that component is the "loser" (lower weight of the two)
-    double maxpos = 0.0;
-    int maxposcomp = -1;
-    map<int, double> r2sumpos;
-    
-    for (map<pair<int, int>, double>::iterator cn = corr_num.begin(); cn != corr_num.end(); ++cn){
-        cn->second /= wsum;
-        // Calculate Pearson correlation
-        double r = cn->second / sqrt(corr_denom[cn->first.first]*corr_denom[cn->first.second]);
-        if (r > cutoff){
-            // Add weight to the loser component (lower model weight)
-            if (weights[cn->first.first] < weights[cn->first.second]){
-                
-                if (r2sumpos.count(cn->first.first) == 0){
-                    r2sumpos.insert(make_pair(cn->first.first, 0.0));
-                }
-                r2sumpos[cn->first.first] += r;
-                if (r2sumpos[cn->first.first] > maxpos){
-                    maxpos = r2sumpos[cn->first.first];
-                    maxposcomp = cn->first.first;
-                }
+        set<int> pnew;
+        for (set<int>::iterator p = protect.begin(); p != protect.end(); ++p){
+            if (*p > *it){
+                pnew.insert(*p--);
             }
             else{
-                
-                r2sumpos[cn->first.second] += r;
-                if (r2sumpos[cn->first.second] > maxpos){
-                    maxpos = r2sumpos[cn->first.second];
-                    maxposcomp = cn->first.second;
+                pnew.insert(*p);
+            }
+        }
+        protect = pnew;
+        rm_component(*it);
+    }
+    
+    bool finished = false;
+    while (!finished){
+        map<pair<int, int>, double> corr_num;
+        map<int, double> corr_denom;
+        for (int i = 0; i < weights.size(); ++i){
+            corr_denom.insert(make_pair(i, 0.0));
+            for (int j = i + 1; j < weights.size(); ++j){
+                corr_num.insert(make_pair(make_pair(i,j), 0.0));
+            }
+        }
+        
+        for (int i = 0; i < n_obs; ++i){
+            double w = 1.0;
+            /*
+            if (weights_global.size() > 0){
+                w = weights_global[i];
+            }
+            */
+            for (int j = 0; j < weights.size(); ++j){
+                double elt1 = pow(responsibility_matrix[i][j] - weights[j], 2);
+                corr_denom[j] += w * elt1;
+                for (int k = j + 1; k < weights.size(); ++k){
+                    pair<int, int> key = make_pair(j,k);
+                    double elt2 = (responsibility_matrix[i][j] - weights[j]) * 
+                        (responsibility_matrix[i][k] - weights[k]);
+                    corr_num[key] += w * elt2;
                 }
             }
-        }         
-    }
-    if (maxposcomp >= 0){
-        // Eliminate ALL pos components?
-        for (map<int, double>::reverse_iterator r2s = r2sumpos.rbegin(); r2s != 
-            r2sumpos.rend(); ++r2s){
-            comp_rm.push_back(r2s->first);
-            rm_component(r2s->first);
         }
-        // Eliminate the chosen component.
-        //rm_component(maxposcomp);
+        /*
+        if (component_weights.size() > 0){
+            for (map<int, double>::iterator cd = corr_denom.begin(); cd != corr_denom.end(); ++cd){
+                cd->second /= weightsum;
+            }
+        }
+        */
+        double wsum = 1.0;
+        /*
+        if (component_weights.size() > 0){
+            wsum = weightsum;
+        }
+        */
         
-        //reset_params(); 
-        //fit();
+        
+        
+        // Track maximum sum of positive correlations per component in which
+        // that component is the "loser" (lower weight of the two)
+        double maxpos = 0.0;
+        int maxposcomp = -1;
+        map<int, double> r2sumpos;    
+        
+        for (map<pair<int, int>, double>::iterator cn = corr_num.begin(); cn != corr_num.end(); ++cn){
+            cn->second /= wsum;
+            // Calculate Pearson correlation
+            double r = cn->second / sqrt(corr_denom[cn->first.first]*corr_denom[cn->first.second]);
+            if (r > cutoff){
+                bool rm1 = false;
+                bool rm2 = false;
+                if (protect.find(cn->first.first) != protect.end()){
+                    if (protect.find(cn->first.second) != protect.end()){
+                        // Both protected; keep both.
+                    }
+                    else{
+                        // Rm second
+                        rm2 = true;
+                    }
+                }
+                else if (protect.find(cn->first.second) != protect.end()){
+                    rm1 = true;
+                }
+                else{
+                    if (weights[cn->first.first] < weights[cn->first.second]){
+                        rm1 = true;
+                    }
+                    else{
+                        rm2 = true;
+                    }
+                }
+                // Add weight to the loser component (lower model weight)
+                if (rm1){
+                    if (r2sumpos.count(cn->first.first) == 0){
+                        r2sumpos.insert(make_pair(cn->first.first, 0.0));
+                    }
+                    r2sumpos[cn->first.first] += r;
+                    if (r2sumpos[cn->first.first] > maxpos){
+                        maxpos = r2sumpos[cn->first.first];
+                        maxposcomp = cn->first.first;
+                    }
+                }
+                else if (rm2){
+                    r2sumpos[cn->first.second] += r;
+                    if (r2sumpos[cn->first.second] > maxpos){
+                        maxpos = r2sumpos[cn->first.second];
+                        maxposcomp = cn->first.second;
+                    }
+                }
+            }         
+        }
+        if (maxposcomp >= 0){
+            // Eliminate ALL pos components?
+            /*for (map<int, double>::reverse_iterator r2s = r2sumpos.rbegin(); r2s != 
+                r2sumpos.rend(); ++r2s){
+                comp_rm.push_back(r2s->first);
+                rm_component(r2s->first);
+            }
+            */
+            
+            set<int> pnew;
+            for (set<int>::iterator p = protect.begin(); p != protect.end(); ++p){
+                if (*p > maxposcomp){
+                    pnew.insert(*p--);
+                }
+                else{
+                    pnew.insert(*p);
+                }
+            }
+            // Eliminate the chosen component.
+            rm_component(maxposcomp);
+            
+            protect = pnew;
+            //reset_params(); 
+            //fit();
+        }
+        else{
+            // Finished
+            return comp_rm;
+        }
     }
-    else{
-        // Finished
-        return comp_rm;
-    }
-    //}
     // Ran out of components to eliminate
     return comp_rm;
 }
@@ -1245,7 +1332,7 @@ void mixtureModel::print() const{
         needs_newline = true;
     }
     if (this->bic != 0 || this->aic != 0){
-        fprintf(stderr, "BIC %.3f AIC %.3f", this->bic, this->aic);
+        fprintf(stderr, "BIC %.3f AIC %.3f entropy %.3f", this->bic, this->aic, this->entropy);
         needs_newline = true;
     }
     if (needs_newline){
