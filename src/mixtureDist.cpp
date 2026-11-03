@@ -176,6 +176,49 @@ bool mixtureDist::update_binom(const vector<double>& means,
     return true;
 }
 
+double mixtureDist::ll_betabinom(const vector<double>& input, 
+    int start_idx,
+    int n_inputs, 
+    const vector<double>& params){
+    // input 1 is k (successes), input 2 is n (total) 
+    return dbetabin(input[start_idx+1], input[start_idx], params[0], params[1]); 
+}
+
+bool mixtureDist::update_betabinom(const vector<double>& means,
+    const vector<double>& vars,
+    const map<pair<int, int>, double>& covs,
+    int start_idx,
+    int n_inputs,
+    vector<double>& params,
+    const vector<bool>& params_frozen,
+    const bool all_frozen){
+    
+    double mu_k = means[start_idx];
+    double mu_n = means[start_idx+1];
+    double var_k = vars[start_idx];
+    double var_n = vars[start_idx+1];
+    pair<int, int> key = make_pair(start_idx, start_idx+1);
+    double cov = covs.at(key);
+    double mu = mu_k/mu_n;
+    double var1 = var_k - 2.0*mu*cov + mu*mu*var_n;
+    double rho = ((var1/(mu*(1.0-mu))) - mu_n)/(var_n + mu_n*mu_n - mu_n);
+    double alpha = mu*(1.0/rho - 1.0);
+    double beta = (1.0 - mu)*(1.0/rho - 1.0);
+    if (isinf(alpha) || isnan(alpha) || alpha <= 0){
+        return false;
+    }
+    if (isinf(beta) || isnan(beta) || beta <= 0){
+        return false;
+    }
+    if (!all_frozen && !params_frozen[0]){
+        params[0] = alpha;
+    }
+    if (!all_frozen && !params_frozen[1]){
+        params[1] = beta;
+    }
+    return true;
+}
+
 double mixtureDist::ll_multinom(const vector<double>& input, 
     int start_idx,
     int n_inputs, 
@@ -421,6 +464,9 @@ void mixtureDist::auto_register(){
     }
     if (mixtureDist::registered_n_inputs.count("binomial") == 0){
         mixtureDist::register_dist("binomial", 2, 1, false, mixtureDist::ll_binom, mixtureDist::update_binom);
+    }
+    if (mixtureDist::registered_n_inputs.count("betabinomial") == 0){
+        mixtureDist::register_dist("betabinomial", 2, 2, true, mixtureDist::ll_betabinom, mixtureDist::update_betabinom);
     }
     if (mixtureDist::registered_n_inputs.count("negative_binomial") == 0){
         mixtureDist::register_dist("negative_binomial", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
