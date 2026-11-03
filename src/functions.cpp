@@ -19,6 +19,7 @@
 #include "functions.h"
 #include "incbeta/incbeta.h"
 #include "cdflib/cdflib.h"
+#include "asa152/asa152.h"
 
 using std::cout;
 using std::endl;
@@ -719,6 +720,24 @@ double ddirichletmultinom(const vector<double>& x, const vector<double>& alpha){
 double dhyper(int N, int K, int n, int k){
     return (binom_coef_log(K, k) + 
         binom_coef_log(N-K, n-k)) - binom_coef_log(N,n);    
+}
+
+/**
+ * CDF of the hypergeometric distribution
+ * N population size
+ * K success states in population
+ * n sample size
+ * k sample successes
+ */
+double phyper(int N, int K, int n, int k){
+    int status;
+    double result = chyper(0, n, k, N, K, &status); 
+    if (status == 0){
+        return result;
+    }
+    else{
+        throw runtime_error("Error computing hypergeometric CDF");
+    }
 }
 
 /**

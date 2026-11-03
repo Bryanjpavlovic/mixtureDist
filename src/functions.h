@@ -61,6 +61,7 @@ double dmultinom(const std::vector<double>& x, const std::vector<double>& p);
 double ddirichlet(const std::vector<double>& x, const std::vector<double>& alpha);
 double ddirichletmultinom(const std::vector<double>& x, const std::vector<double>& alpha);
 double dhyper(int N, int K, int n, int k);
+double phyper(int N, int K, int n, int k);
 double dnorm(double x, double mu, double sigma);
 double pnorm(double x, double mu, double sigma);
 double dbinom_approx(int n, int k, double frac);
