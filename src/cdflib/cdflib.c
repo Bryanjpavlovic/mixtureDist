@@ -1,156 +1,8 @@
-/**
- * cdflib made available by the authors:
- *
- * Barry Brown, James Lovato, Kathy Russell,
- * Department of Biomathematics,
- * University of Texas,
- * Houston, Texas. 
- * 
- * At this website: https://people.sc.fsu.edu/~jburkardt/c_src/cdflib/cdflib.html
- * 
- * Under the GNU LGPL (below):
- * 
- * ===============
- * 
- * GNU LESSER GENERAL PUBLIC LICENSE
- * 
- * Version 3, 29 June 2007
- * 
- * Copyright © 2007 Free Software Foundation, Inc. <https://fsf.org/>
- * 
- * Everyone is permitted to copy and distribute verbatim copies of this license document, 
- * but changing it is not allowed.
- * 
- * This version of the GNU Lesser General Public License incorporates the terms and 
- * conditions of version 3 of the GNU General Public License, supplemented by the 
- * additional permissions listed below.
- * 0. Additional Definitions.
- * 
- * As used herein, "this License" refers to version 3 of the GNU Lesser General Public 
- * License, and the "GNU GPL" refers to version 3 of the GNU General Public License.
- * 
- * "The Library" refers to a covered work governed by this License, other than an 
- * Application or a Combined Work as defined below.
- * 
- * An "Application" is any work that makes use of an interface provided by the Library, 
- * but which is not otherwise based on the Library. Defining a subclass of a class 
- * defined by the Library is deemed a mode of using an interface provided by the Library.
- * 
- * A "Combined Work" is a work produced by combining or linking an Application with 
- * the Library. The particular version of the Library with which the Combined Work was 
- * made is also called the "Linked Version".
- * 
- * The "Minimal Corresponding Source" for a Combined Work means the Corresponding 
- * Source for the Combined Work, excluding any source code for portions of the Combined 
- * Work that, considered in isolation, are based on the Application, and not on the 
- * Linked Version.
- * 
- * The "Corresponding Application Code" for a Combined Work means the object code 
- * and/or source code for the Application, including any data and utility programs 
- * needed for reproducing the Combined Work from the Application, but excluding the 
- * System Libraries of the Combined Work.
- * 1. Exception to Section 3 of the GNU GPL.
- * 
- * You may convey a covered work under sections 3 and 4 of this License without being 
- * bound by section 3 of the GNU GPL.
- * 2. Conveying Modified Versions.
- * 
- * If you modify a copy of the Library, and, in your modifications, a facility refers 
- * to a function or data to be supplied by an Application that uses the facility 
- * (other than as an argument passed when the facility is invoked), then you may convey 
- * a copy of the modified version:
- * 
- *   a) under this License, provided that you make a good faith effort to ensure that, 
- *   in the event an Application does not supply the function or data, the facility 
- *   still operates, and performs whatever part of its purpose remains meaningful, or
- *    b) under the GNU GPL, with none of the additional permissions of this License 
- *    applicable to that copy.
- *
- * 3. Object Code Incorporating Material from Library Header Files.
- * 
- * The object code form of an Application may incorporate material from a header file 
- * that is part of the Library. You may convey such object code under terms of your 
- * choice, provided that, if the incorporated material is not limited to numerical 
- * parameters, data structure layouts and accessors, or small macros, inline functions 
- * and templates (ten or fewer lines in length), you do both of the following:
- * 
- *   a) Give prominent notice with each copy of the object code that the Library is 
- *   used in it and that the Library and its use are covered by this License.
- *   b) Accompany the object code with a copy of the GNU GPL and this license document.
- *
- * 4. Combined Works.
- * 
- * You may convey a Combined Work under terms of your choice that, taken together, 
- * effectively do not restrict modification of the portions of the Library contained 
- * in the Combined Work and reverse engineering for debugging such modifications, if 
- * you also do each of the following:
- * 
- *   a) Give prominent notice with each copy of the Combined Work that the Library is 
- *   used in it and that the Library and its use are covered by this License.
- *   b) Accompany the Combined Work with a copy of the GNU GPL and this license 
- *   document.
- *   c) For a Combined Work that displays copyright notices during execution, include 
- *   the copyright notice for the Library among these notices, as well as a reference 
- *   directing the user to the copies of the GNU GPL and this license document.
- *   d) Do one of the following:
- *       0) Convey the Minimal Corresponding Source under the terms of this License, 
- *       and the Corresponding Application Code in a form suitable for, and under 
- *       terms that permit, the user to recombine or relink the Application with a 
- *       modified version of the Linked Version to produce a modified Combined Work, 
- *       in the manner specified by section 6 of the GNU GPL for conveying 
- *       Corresponding Source.
- *       1) Use a suitable shared library mechanism for linking with the Library. A 
- *       suitable mechanism is one that (a) uses at run time a copy of the Library 
- *       already present on the user's computer system, and (b) will operate properly 
- *       with a modified version of the Library that is interface-compatible with the 
- *       Linked Version.
- *   e) Provide Installation Information, but only if you would otherwise be required 
- *   to provide such information under section 6 of the GNU GPL, and only to the 
- *   extent that such information is necessary to install and execute a modified 
- *   version of the Combined Work produced by recombining or relinking the Application 
- *   with a modified version of the Linked Version. (If you use option 4d0, the 
- *   Installation Information must accompany the Minimal Corresponding Source and 
- *   Corresponding Application Code. If you use option 4d1, you must provide the 
- *   Installation Information in the manner specified by section 6 of the GNU GPL 
- *   for conveying Corresponding Source.)
- *
- * 5. Combined Libraries.
- * 
- * You may place library facilities that are a work based on the Library side by side 
- * in a single library together with other library facilities that are not Applications 
- * and are not covered by this License, and convey such a combined library under terms 
- * of your choice, if you do both of the following:
- * 
- *   a) Accompany the combined library with a copy of the same work based on the Library, 
- *   uncombined with any other library facilities, conveyed under the terms of this License.
- *   b) Give prominent notice with the combined library that part of it is a work based 
- *   on the Library, and explaining where to find the accompanying uncombined form of the same work.
- *
- * 6. Revised Versions of the GNU Lesser General Public License.
- * 
- * The Free Software Foundation may publish revised and/or new versions of the GNU Lesser 
- * General Public License from time to time. Such new versions will be similar in spirit 
- * to the present version, but may differ in detail to address new problems or concerns.
- * 
- * Each version is given a distinguishing version number. If the Library as you received 
- * it specifies that a certain numbered version of the GNU Lesser General Public License 
- * "or any later version" applies to it, you have the option of following the terms and 
- * conditions either of that published version or of any later version published by the 
- * Free Software Foundation. If the Library as you received it does not specify a version 
- * number of the GNU Lesser General Public License, you may choose any version of the GNU 
- * Lesser General Public License ever published by the Free Software Foundation.
- * 
- * If the Library as you received it specifies that a proxy can decide whether future 
- * versions of the GNU Lesser General Public License shall apply, that proxy's public 
- * statement of acceptance of any version is permanent authorization for you to choose 
- * that version for the Library.
- */
-
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
-# include <time.h>
+
 # include "cdflib.h"
 
 static void E0000 ( int IENTRY, int *status, double *x, double *fx,
@@ -171,7 +23,7 @@ double algdiv ( double *a, double *b )
 //
 //  Purpose:
 //
-//    ALGDIV computes ln ( Gamma ( B ) / Gamma ( A + B ) ) when 8 <= B.
+//    algdiv() computes ln ( Gamma ( B ) / Gamma ( A + B ) ) when 8 <= B.
 //
 //  Discussion:
 //
@@ -182,7 +34,7 @@ double algdiv ( double *a, double *b )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -281,11 +133,11 @@ double alnrel ( double *a )
 //
 //  Purpose:
 //
-//    ALNREL evaluates the function ln ( 1 + A ).
+//    alnrel() evaluates the function ln ( 1 + A ).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -301,11 +153,11 @@ double alnrel ( double *a )
 //
 //  Input:
 //
-//    Input, double *A, the argument.
+//    double *A, the argument.
 //
 //  Output:
 //
-//    Output, double ALNREL, the value of ln ( 1 + A ).
+//    double ALNREL, the value of ln ( 1 + A ).
 //
 {
   double p1 = -0.129418923021993e+01;
@@ -344,7 +196,7 @@ double apser ( double *a, double *b, double *x, double *eps )
 //
 //  Purpose:
 //
-//    APSER computes the incomplete beta ratio I(SUB(1-X))(B,A).
+//    apser() computes the incomplete beta ratio I(SUB(1-X))(B,A).
 //
 //  Discussion:
 //
@@ -356,7 +208,7 @@ double apser ( double *a, double *b, double *x, double *eps )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -364,7 +216,7 @@ double apser ( double *a, double *b, double *x, double *eps )
 //
 //  Input:
 //
-//    double *A, *B, *X, the parameters of the incomplete beta ratio.
+//    double *A, *B, *X, the parameter values of the incomplete beta ratio.
 //
 //    double *EPS, a tolerance.
 //
@@ -421,7 +273,7 @@ double bcorr ( double *a0, double *b0 )
 //
 //  Purpose:
 //
-//    BCORR evaluates DEL(A0) + DEL(B0) - DEL(A0 + B0).
+//    bcorr() evaluates DEL(A0) + DEL(B0) - DEL(A0 + B0).
 //
 //  Discussion:
 //
@@ -437,7 +289,7 @@ double bcorr ( double *a0, double *b0 )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -519,11 +371,11 @@ double beta ( double a, double b )
 //
 //  Purpose:
 //
-//    BETA evaluates the beta function.
+//    beta() evaluates the beta function.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -539,7 +391,7 @@ double beta ( double a, double b )
 //
 //  Output:
 //
-//    Output, double BETA, the value of the beta function.
+//    double BETA, the value of the beta function.
 //
 {
   double value;
@@ -556,26 +408,30 @@ double beta_asym ( double *a, double *b, double *lambda, double *eps )
 //
 //  Purpose:
 //
-//    BETA_ASYM computes an asymptotic expansion for IX(A,B), for large A and B.
+//    beta_asym() computes an asymptotic expansion for IX(A,B), for large A and B.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, the parameters of the function.
+//    double *A, *B, the parameter values of the function.
 //    A and B should be nonnegative.  It is assumed that both A and B
 //    are greater than or equal to 15.
 //
-//    Input, double *LAMBDA, the value of ( A + B ) * Y - B.
+//    double *LAMBDA, the value of ( A + B ) * Y - B.
 //    It is assumed that 0 <= LAMBDA.
 //
-//    Input, double *EPS, the tolerance.
+//    double *EPS, the tolerance.
+//
+//  Output:
+//
+//    double beta_asym: the approximation.
 //
 //  Local:
 //
@@ -727,11 +583,11 @@ double beta_frac ( double *a, double *b, double *x, double *y, double *lambda,
 //
 //  Purpose:
 //
-//    BETA_FRAC evaluates a continued fraction expansion for IX(A,B).
+//    beta_frac() evaluates a continued fraction expansion for IX(A,B).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -739,7 +595,7 @@ double beta_frac ( double *a, double *b, double *x, double *y, double *lambda,
 //
 //  Input:
 //
-//    double *A, *B, the parameters of the function.
+//    double *A, *B, the parameter values of the function.
 //    A and B should be nonnegative.  It is assumed that both A and
 //    B are greater than 1.
 //
@@ -848,31 +704,36 @@ void beta_grat ( double *a, double *b, double *x, double *y, double *w,
 //
 //  Purpose:
 //
-//    BETA_GRAT evaluates an asymptotic expansion for IX(A,B).
+//    beta_grat() evaluates an asymptotic expansion for IX(A,B).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, the parameters of the function.
+//    double *A, *B, the parameter values of the function.
 //    A and B should be nonnegative.  It is assumed that 15 <= A
 //    and B <= 1, and that B is less than A.
 //
-//    Input, double *X, *Y.  X is the argument of the
+//    double *X, *Y.  X is the argument of the
 //    function, and should satisy 0 <= X <= 1.  Y should equal 1 - X.
 //
-//    Input/output, double *W, a quantity to which the
+//    double *W, a quantity to which the
 //    result of the computation is to be added on output.
 //
-//    Input, double *EPS, a tolerance.
+//    double *EPS, a tolerance.
 //
-//    Output, int *IERR, an error flag, which is 0 if no error
+//  Output:
+//
+//    double *W: the result of the computation has been added 
+//    to the input value.
+//
+//    int *IERR, an error flag, which is 0 if no error
 //    was detected.
 //
 {
@@ -957,11 +818,11 @@ void beta_inc ( double *a, double *b, double *x, double *y, double *w,
 //
 //  Purpose:
 //
-//    BETA_INC evaluates the incomplete beta function IX(A,B).
+//    beta_inc() evaluates the incomplete beta function IX(A,B).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -971,18 +832,20 @@ void beta_inc ( double *a, double *b, double *x, double *y, double *w,
 //
 //    Alfred H Morris, Jr
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, the parameters of the function.
+//    double *A, *B, the parameter values of the function.
 //    A and B should be nonnegative.
 //
-//    Input, double *X, *Y.  X is the argument of the
+//    double *X, *Y.  X is the argument of the
 //    function, and should satisy 0 <= X <= 1.  Y should equal 1 - X.
 //
-//    Output, double *W, *W1, the values of IX(A,B) and
+//  Output:
+//
+//    double *W, *W1, the values of IX(A,B) and
 //    1-IX(A,B).
 //
-//    Output, int *IERR, the error flag.
+//    int *IERR, the error flag.
 //    0, no error was detected.
 //    1, A or B is negative;
 //    2, A = B = 0;
@@ -996,7 +859,8 @@ void beta_inc ( double *a, double *b, double *x, double *y, double *w,
   double a0;
   double b0;
   int K1 = 1;
-  double eps,lambda,t,x0,y0,z;
+  double eps;
+  double lambda,t,x0,y0,z;
   int ierr1,ind,n;
   double T2,T3,T4,T5;
 //
@@ -1200,7 +1064,7 @@ void beta_inc_values ( int *n_data, double *a, double *b, double *x,
 //
 //  Purpose:
 //
-//    BETA_INC_VALUES returns some values of the incomplete Beta function.
+//    beta_inc_values() returns some values of the incomplete Beta function.
 //
 //  Discussion:
 //
@@ -1225,7 +1089,7 @@ void beta_inc_values ( int *n_data, double *a, double *b, double *x,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -1245,18 +1109,22 @@ void beta_inc_values ( int *n_data, double *a, double *b, double *x,
 //    Tables of the Incomplete Beta Function,
 //    Cambridge University Press, 1968.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.  
+//
+//  Output:
+//
+//    int *N_DATA: On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *A, *B, the parameters of the function.
+//    double *A, *B, the parameter values of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 30
@@ -1331,11 +1199,11 @@ double beta_log ( double *a0, double *b0 )
 //
 //  Purpose:
 //
-//    BETA_LOG evaluates the logarithm of the beta function.
+//    beta_log() evaluates the logarithm of the beta function.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -1467,7 +1335,7 @@ double beta_pser ( double *a, double *b, double *x, double *eps )
 //
 //  Purpose:
 //
-//    BETA_PSER uses a power series expansion to evaluate IX(A,B)(X).
+//    beta_pser() uses a power series expansion to evaluate IX(A,B)(X).
 //
 //  Discussion:
 //
@@ -1475,26 +1343,29 @@ double beta_pser ( double *a, double *b, double *x, double *eps )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, the parameters.
+//    double *A, *B, the parameters.
 //
-//    Input, double *X, the point where the function
+//    double *X, the point where the function
 //    is to be evaluated.
 //
-//    Input, double *EPS, the tolerance.
+//    double *EPS, the tolerance.
 //
-//    Output, double BETA_PSER, the approximate value of IX(A,B)(X).
+//  Output:
+//
+//    double BETA_PSER, the approximate value of IX(A,B)(X).
 //
 {
   double a0;
-  double bpser,apb,b0,c,n,sum,t,tol,u,w,z;
+  double apb;
+  double bpser,b0,c,n,sum,t,tol,u,w,z;
   int i,m;
 
   bpser = 0.0e0;
@@ -1589,11 +1460,11 @@ double beta_rcomp ( double *a, double *b, double *x, double *y )
 //
 //  Purpose:
 //
-//    BETA_RCOMP evaluates X^A * Y^B / Beta(A,B).
+//    beta_rcomp() evaluates X^A * Y^B / Beta(A,B).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -1612,8 +1483,9 @@ double beta_rcomp ( double *a, double *b, double *x, double *y )
 //
 {
   double a0;
+  double apb;
   double Const = 0.398942280401433e0;
-  double brcomp,apb,b0,c,e,h,lambda,lnx,lny,t,u,v,x0,y0,z;
+  double brcomp,b0,c,e,h,lambda,lnx,lny,t,u,v,x0,y0,z;
   int i,n;
 //
 //  CONST = 1/SQRT(2*PI)
@@ -1743,26 +1615,28 @@ double beta_rcomp1 ( int *mu, double *a, double *b, double *x, double *y )
 //
 //  Purpose:
 //
-//    BETA_RCOMP1 evaluates exp(MU) * X^A * Y^B / Beta(A,B).
+//    beta_rcomp1() evaluates exp(MU) * X^A * Y^B / Beta(A,B).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int MU, ?
+//    int MU, ?
 //
-//    Input, double A, B, the parameters of the Beta function.
+//    double A, B, the parameters of the Beta function.
 //    A and B should be nonnegative.
 //
-//    Input, double X, Y, ?
+//    double X, Y, ?
 //
-//    Output, double BETA_RCOMP1, the value of
+//  Output:
+//
+//    double BETA_RCOMP1, the value of
 //    exp(MU) * X^A * Y^B / Beta(A,B).
 //
 {
@@ -1899,28 +1773,30 @@ double beta_up ( double *a, double *b, double *x, double *y, int *n,
 //
 //  Purpose:
 //
-//    BETA_UP evaluates IX(A,B) - IX(A+N,B) where N is a positive integer.
+//    beta_up() evaluates IX(A,B) - IX(A+N,B) where N is a positive integer.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, the parameters of the function.
+//    double *A, *B, the parameters of the function.
 //    A and B should be nonnegative.
 //
-//    Input, double *X, *Y, ?
+//    double *X, *Y, ?
 //
-//    Input, int *N, ?
+//    int *N, ?
 //
-//    Input, double *EPS, the tolerance.
+//    double *EPS, the tolerance.
 //
-//    Output, double BETA_UP, the value of IX(A,B) - IX(A+N,B).
+//  Output:
+//
+//    double BETA_UP, the value of IX(A,B) - IX(A+N,B).
 //
 {
   double ap1;
@@ -2000,7 +1876,7 @@ void binomial_cdf_values ( int *n_data, int *a, double *b, int *x, double *fx )
 //
 //  Purpose:
 //
-//    BINOMIAL_CDF_VALUES returns some values of the binomial CDF.
+//    binomial_cdf_values() returns some values of the binomial CDF.
 //
 //  Discussion:
 //
@@ -2009,7 +1885,7 @@ void binomial_cdf_values ( int *n_data, int *a, double *b, int *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -2029,18 +1905,22 @@ void binomial_cdf_values ( int *n_data, int *a, double *b, int *x, double *fx )
 //    CRC Standard Mathematical Tables and Formulae,
 //    30th Edition, CRC Press, 1996, pages 651-652.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, int *A, double *B, the parameters of the function.
+//    int *A, double *B, the parameters of the function.
 //
-//    Output, int *X, the argument of the function.
+//    int *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 17
@@ -2104,7 +1984,7 @@ void cdfbet ( int *which, double *p, double *q, double *x, double *y,
 //
 //  Purpose:
 //
-//    CDFBET evaluates the CDF of the Beta Distribution.
+//    cdfbet() evaluates the CDF of the Beta Distribution.
 //
 //  Discussion:
 //
@@ -2114,7 +1994,7 @@ void cdfbet ( int *which, double *p, double *q, double *x, double *y,
 //    The value P of the cumulative distribution function is calculated
 //    directly by code associated with the reference.
 //
-//    Computation of the other parameters involves a seach for a value that
+//    Computation of the other parameter values involves a seach for a value that
 //    produces the desired value of P.  The search relies on the
 //    monotonicity of P with respect to the other parameters.
 //
@@ -2122,7 +2002,7 @@ void cdfbet ( int *which, double *p, double *q, double *x, double *y,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -2136,40 +2016,56 @@ void cdfbet ( int *which, double *p, double *q, double *x, double *y,
 //    ACM Transactions on Mathematical Software,
 //    Volume 18, 1993, pages 360-373.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which of the next four argument
+//    int *WHICH, indicates which of the next four argument
 //    values is to be calculated from the others.
 //    1: Calculate P and Q from X, Y, A and B;
 //    2: Calculate X and Y from P, Q, A and B;
 //    3: Calculate A from P, Q, X, Y and B;
 //    4: Calculate B from P, Q, X, Y and A.
 //
-//    Input/output, double *P, the integral from 0 to X of the
+//    double *P, the integral from 0 to X of the
 //    chi-square distribution.  Input range: [0, 1].
 //
-//    Input/output, double *Q, equals 1-P.  Input range: [0, 1].
+//    double *Q, equals 1-P.  Input range: [0, 1].
 //
-//    Input/output, double *X, the upper limit of integration
-//    of the beta density.  If it is an input value, it should lie in
-//    the range [0,1].  If it is an output value, it will be searched for
+//    double *X, the upper limit of integration
+//    of the beta density.  It should lie in
+//    the range [0,1].
+//
+//    double *Y, equal to 1-X.  It should lie in the range [0,1].
+//
+//    double *A, the first parameter of the beta
+//    density.  It should lie in the range
+//    (0, +infinity).
+//
+//    double *B, the second parameter of the beta
+//    density.  It should lie in the range
+//    (0, +infinity).
+//
+//  Output:
+//
+//    double *P, the integral from 0 to X of the
+//    chi-square distribution. 
+//
+//    double *Q, equals 1-P.
+//
+//    double *X, the upper limit of integration
+//    of the beta density.  It will be searched for
 //    in the range [0,1].
 //
-//    Input/output, double *Y, equal to 1-X.  If it is an input
-//    value, it should lie in the range [0,1].  If it is an output value,
-//    it will be searched for in the range [0,1].
+//    double *Y, equal to 1-X.  It will be searched for in the range [0,1].
 //
-//    Input/output, double *A, the first parameter of the beta
-//    density.  If it is an input value, it should lie in the range
-//    (0, +infinity).  If it is an output value, it will be searched
+//    double *A, the first parameter of the beta
+//    density.  It will be searched
 //    for in the range [1D-300,1D300].
 //
-//    Input/output, double *B, the second parameter of the beta
-//    density.  If it is an input value, it should lie in the range
-//    (0, +infinity).  If it is an output value, it will be searched
+//    double *B, the second parameter of the beta
+//    density.  If it is an output value, it will be searched
 //    for in the range [1D-300,1D300].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
@@ -2177,7 +2073,7 @@ void cdfbet ( int *which, double *p, double *q, double *x, double *y,
 //    +3, if P + Q /= 1;
 //    +4, if X + Y /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -2470,7 +2366,7 @@ void cdfbin ( int *which, double *p, double *q, double *s, double *xn,
 //
 //  Purpose:
 //
-//    CDFBIN evaluates the CDF of the Binomial distribution.
+//    cdfbin() evaluates the CDF of the Binomial distribution.
 //
 //  Discussion:
 //
@@ -2489,7 +2385,7 @@ void cdfbin ( int *which, double *p, double *q, double *s, double *xn,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -2501,41 +2397,60 @@ void cdfbin ( int *which, double *p, double *q, double *s, double *xn,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.24.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which of argument values is to
+//    int *WHICH, indicates which of argument values is to
 //    be calculated from the others.
 //    1: Calculate P and Q from S, XN, PR and OMPR;
 //    2: Calculate S from P, Q, XN, PR and OMPR;
 //    3: Calculate XN from P, Q, S, PR and OMPR;
 //    4: Calculate PR and OMPR from P, Q, S and XN.
 //
-//    Input/output, double *P, the cumulation, from 0 to S,
-//    of the binomial distribution.  If P is an input value, it should
+//    double *P, the cumulation, from 0 to S,
+//    of the binomial distribution.  It should
 //    lie in the range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
-//    it will lie in the range [0,1].
+//    double *Q, equal to 1-P.  It should lie in the range [0,1].
 //
-//    Input/output, double *S, the number of successes observed.
-//    Whether this is an input or output value, it should lie in the
+//    double *S, the number of successes observed.
+//    It should lie in the
 //    range [0,XN].
 //
-//    Input/output, double *XN, the number of binomial trials.
-//    If this is an input value it should lie in the range: (0, +infinity).
-//    If it is an output value it will be searched for in the
-//    range [1.0D-300, 1.0D+300].
+//    double *XN, the number of binomial trials.
+//    It should lie in the range: (0, +infinity).
 //
-//    Input/output, double *PR, the probability of success in each
-//    binomial trial.  Whether this is an input or output value, it should
+//    double *PR, the probability of success in each
+//    binomial trial.  It should
 //    lie in the range: [0,1].
 //
-//    Input/output, double *OMPR, equal to 1-PR.  Whether this is an
-//    input or output value, it should lie in the range [0,1].  Also, it should
+//    double *OMPR, equal to 1-PR.  It should lie in the range [0,1].  
+//    Also, it should
 //    be the case that PR + OMPR = 1.
 //
-//    Output, int *STATUS, reports the status of the computation.
+//  Output:
+//
+//    double *P, the cumulation, from 0 to S,
+//    of the binomial distribution.
+//
+//    double *Q, equal to 1-P.  It will lie in the range [0,1].
+//
+//    double *S, the number of successes observed.
+//    It should lie in the
+//    range [0,XN].
+//
+//    double *XN, the number of binomial trials.
+//    It will be searched for in the
+//    range [1.0D-300, 1.0D+300].
+//
+//    double *PR, the probability of success in each
+//    binomial trial.  It should
+//    lie in the range: [0,1].
+//
+//    double *OMPR, equal to 1-PR.  It should lie in the range [0,1].  
+//    Also, it should
+//    be the case that PR + OMPR = 1.
+//
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
@@ -2543,7 +2458,7 @@ void cdfbin ( int *which, double *p, double *q, double *s, double *xn,
 //    +3, if P + Q /= 1;
 //    +4, if PR + OMPR /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -2839,7 +2754,7 @@ void cdfchi ( int *which, double *p, double *q, double *x, double *df,
 //
 //  Purpose:
 //
-//    CDFCHI evaluates the CDF of the chi square distribution.
+//    cdfchi() evaluates the CDF of the chi square distribution.
 //
 //  Discussion:
 //
@@ -2861,7 +2776,7 @@ void cdfchi ( int *which, double *p, double *q, double *x, double *df,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -2878,33 +2793,44 @@ void cdfchi ( int *which, double *p, double *q, double *x, double *df,
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from X and DF;
 //    2: Calculate X from P, Q and DF;
 //    3: Calculate DF from P, Q and X.
 //
-//    Input/output, double *P, the integral from 0 to X of
-//    the chi-square distribution.  If this is an input value, it should
+//    double *P, the integral from 0 to X of
+//    the chi-square distribution.  It should
 //    lie in the range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
-//    it will lie in the range [0,1].
+//    double *Q, equal to 1-P.  It should lie in the range [0,1].
 //
-//    Input/output, double *X, the upper limit of integration
-//    of the chi-square distribution.  If this is an input
-//    value, it should lie in the range: [0, +infinity).  If it is an output
-//    value, it will be searched for in the range: [0,1.0D+300].
+//    double *X, the upper limit of integration
+//    of the chi-square distribution.  It should lie in the range: 
+//    [0, +infinity). 
 //
-//    Input/output, double *DF, the degrees of freedom of the
-//    chi-square distribution.  If this is an input value, it should lie
-//    in the range: (0, +infinity).  If it is an output value, it will be
+//    double *DF, the degrees of freedom of the
+//    chi-square distribution.  It should lie
+//    in the range: (0, +infinity).
+//
+//  Output:
+//
+//    double *P, the integral from 0 to X of
+//    the chi-square distribution. 
+//
+//    double *Q, equal to 1-P.  It will lie in the range [0,1].
+//
+//    double *X, the upper limit of integration
+//    of the chi-square distribution.  It will be searched for 
+//    in the range: [0,1.0D+300].
+//
+//    double *DF, the degrees of freedom of the
+//    chi-square distribution.  It will be
 //    searched for in the range: [ 1.0D-300, 1.0D+300].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
@@ -2912,7 +2838,7 @@ void cdfchi ( int *which, double *p, double *q, double *x, double *df,
 //    +3, if P + Q /= 1;
 //    +10, an error was returned from CUMGAM.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -3132,7 +3058,7 @@ void cdfchn ( int *which, double *p, double *q, double *x, double *df,
 //
 //  Purpose:
 //
-//    CDFCHN evaluates the CDF of the Noncentral Chi-Square.
+//    cdfchn() evaluates the CDF of the Noncentral Chi-Square.
 //
 //  Discussion:
 //
@@ -3159,7 +3085,7 @@ void cdfchn ( int *which, double *p, double *q, double *x, double *df,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -3176,46 +3102,60 @@ void cdfchn ( int *which, double *p, double *q, double *x, double *df,
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from X, DF and PNONC;
 //    2: Calculate X from P, DF and PNONC;
 //    3: Calculate DF from P, X and PNONC;
 //    4: Calculate PNONC from P, X and DF.
 //
-//    Input/output, double *P, the integral from 0 to X of
+//    double *P, the integral from 0 to X of
 //    the noncentral chi-square distribution.  If this is an input
 //    value, it should lie in the range: [0, 1.0-1.0D-16).
 //
-//    Input/output, double *Q, is generally not used by this
+//    double *X, the upper limit of integration of the
+//    noncentral chi-square distribution.  If this is an input value, it
+//    should lie in the range: [0, +infinity).
+//
+//    double *DF, the number of degrees of freedom
+//    of the noncentral chi-square distribution.  If this is an input value,
+//    it should lie in the range: (0, +infinity).  
+//
+//    double *PNONC, the noncentrality parameter of
+//    the noncentral chi-square distribution.  If this is an input value, it
+//    should lie in the range: [0, +infinity).
+//
+//  Output:
+//
+//    double *P, the integral from 0 to X of
+//    the noncentral chi-square distribution.
+//
+//    double *Q, is generally not used by this
 //    subroutine and is only included for similarity with other routines.
 //    However, if P is to be computed, then a value will also be computed
 //    for Q.
 //
-//    Input, double *X, the upper limit of integration of the
-//    noncentral chi-square distribution.  If this is an input value, it
-//    should lie in the range: [0, +infinity).  If it is an output value,
+//    double *X, the upper limit of integration of the
+//    noncentral chi-square distribution.  If it is an output value,
 //    it will be sought in the range: [0,1.0D+300].
 //
-//    Input/output, double *DF, the number of degrees of freedom
-//    of the noncentral chi-square distribution.  If this is an input value,
-//    it should lie in the range: (0, +infinity).  If it is an output value,
+//    double *DF, the number of degrees of freedom
+//    of the noncentral chi-square distribution.  If it is an output value,
 //    it will be searched for in the range: [ 1.0D-300, 1.0D+300].
 //
-//    Input/output, double *PNONC, the noncentrality parameter of
-//    the noncentral chi-square distribution.  If this is an input value, it
-//    should lie in the range: [0, +infinity).  If it is an output value,
+//    double *PNONC, the noncentrality parameter of
+//    the noncentral chi-square distribution.  If it is an output value,
 //    it will be searched for in the range: [0,1.0D+4]
 //
-//    Output, int *STATUS, reports on the calculation.
+//    int *STATUS, reports on the calculation.
 //    0, if calculation completed correctly;
 //    -I, if input parameter number I is out of range;
 //    1, if the answer appears to be lower than the lowest search bound;
 //    2, if the answer appears to be higher than the greatest search bound.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -3413,7 +3353,7 @@ void cdff ( int *which, double *p, double *q, double *f, double *dfn,
 //
 //  Purpose:
 //
-//    CDFF evaluates the CDF of the F distribution.
+//    cdff() evaluates the CDF of the F distribution.
 //
 //  Discussion:
 //
@@ -3434,7 +3374,7 @@ void cdff ( int *which, double *p, double *q, double *f, double *dfn,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -3446,46 +3386,62 @@ void cdff ( int *which, double *p, double *q, double *f, double *dfn,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.6.2.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from F, DFN and DFD;
 //    2: Calculate F from P, Q, DFN and DFD;
 //    3: Calculate DFN from P, Q, F and DFD;
 //    4: Calculate DFD from P, Q, F and DFN.
 //
-//    Input/output, double *P, the integral from 0 to F of
-//    the F-density.  If it is an input value, it should lie in the
+//    double *P, the integral from 0 to F of
+//    the F-density.  It should lie in the
 //    range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
+//    double *Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].
+//
+//    double *F, the upper limit of integration
+//    of the F-density.  If this is an input value, it should lie in the
+//    range [0, +infinity).
+//
+//    double *DFN, the number of degrees of
+//    freedom of the numerator sum of squares.  If this is an input value,
+//    it should lie in the range: (0, +infinity).
+//
+//    double *DFD, the number of degrees of freedom
+//    of the denominator sum of squares.  If this is an input value, it should
+//    lie in the range: (0, +infinity). 
+//
+//  Output:
+//
+//    double *P, the integral from 0 to F of
+//    the F-density.
+//
+//    double *Q, equal to 1-P.  If Q is an output value,
 //    it will lie in the range [0,1].
 //
-//    Input/output, double *F, the upper limit of integration
-//    of the F-density.  If this is an input value, it should lie in the
-//    range [0, +infinity).  If it is an output value, it will be searched
+//    double *F, the upper limit of integration
+//    of the F-density.  If it is an output value, it will be searched
 //    for in the range [0,1.0D+300].
 //
-//    Input/output, double *DFN, the number of degrees of
-//    freedom of the numerator sum of squares.  If this is an input value,
-//    it should lie in the range: (0, +infinity).  If it is an output value,
+//    double *DFN, the number of degrees of
+//    freedom of the numerator sum of squares.  If it is an output value,
 //    it will be searched for in the range: [ 1.0D-300, 1.0D+300].
 //
-//    Input/output, double *DFD, the number of degrees of freedom
-//    of the denominator sum of squares.  If this is an input value, it should
-//    lie in the range: (0, +infinity).  If it is an output value, it will
+//    double *DFD, the number of degrees of freedom
+//    of the denominator sum of squares.  If it is an output value, it will
 //    be searched for in the  range: [ 1.0D-300, 1.0D+300].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
 //    +2, if the answer appears to be higher than greatest search bound;
 //    +3, if P + Q /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -3762,7 +3718,7 @@ void cdffnc ( int *which, double *p, double *q, double *f, double *dfn,
 //
 //  Purpose:
 //
-//    CDFFNC evaluates the CDF of the Noncentral F distribution.
+//    cdffnc() evaluates the CDF of the Noncentral F distribution.
 //
 //  Discussion:
 //
@@ -3802,7 +3758,7 @@ void cdffnc ( int *which, double *p, double *q, double *f, double *dfn,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -3819,9 +3775,9 @@ void cdffnc ( int *which, double *p, double *q, double *f, double *dfn,
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from F, DFN, DFD and PNONC;
 //    2: Calculate F from P, Q, DFN, DFD and PNONC;
@@ -3829,42 +3785,56 @@ void cdffnc ( int *which, double *p, double *q, double *f, double *dfn,
 //    4: Calculate DFD from P, Q, F, DFN and PNONC;
 //    5: Calculate PNONC from P, Q, F, DFN and DFD.
 //
-//    Input/output, double *P, the integral from 0 to F of
+//    double *P, the integral from 0 to F of
 //    the noncentral F-density.  If P is an input value it should
 //    lie in the range [0,1) (Not including 1!).
 //
-//    Dummy, double *Q, is not used by this subroutine,
-//    and is only included for similarity with the other routines.
-//    Its input value is not checked.  If P is to be computed, the
+//    double *F, the upper limit of integration
+//    of the noncentral F-density.  If this is an input value, it should
+//    lie in the range: [0, +infinity).
+//
+//    double *DFN, the number of degrees of freedom
+//    of the numerator sum of squares.  If this is an input value, it should
+//    lie in the range: (0, +infinity).
+//
+//    double *DFD, the number of degrees of freedom
+//    of the denominator sum of squares.  If this is an input value, it should
+//    be in range: (0, +infinity).
+//
+//    double *PNONC, the noncentrality parameter
+//    If this is an input value, it should be nonnegative.
+//
+//  Output:
+//
+//    double *P, the integral from 0 to F of
+//    the noncentral F-density.
+//
+//    double *Q:  If P is to be computed, the
 //    Q is set to 1 - P.
 //
-//    Input/output, double *F, the upper limit of integration
-//    of the noncentral F-density.  If this is an input value, it should
-//    lie in the range: [0, +infinity).  If it is an output value, it
+//    double *F, the upper limit of integration
+//    of the noncentral F-density.  If it is an output value, it
 //    will be searched for in the range: [0,1.0D+30].
 //
-//    Input/output, double *DFN, the number of degrees of freedom
-//    of the numerator sum of squares.  If this is an input value, it should
-//    lie in the range: (0, +infinity).  If it is an output value, it will
+//    double *DFN, the number of degrees of freedom
+//    of the numerator sum of squares.  If it is an output value, it will
 //    be searched for in the range: [ 1.0, 1.0D+30].
 //
-//    Input/output, double *DFD, the number of degrees of freedom
-//    of the denominator sum of squares.  If this is an input value, it should
-//    be in range: (0, +infinity).  If it is an output value, it will be
+//    double *DFD, the number of degrees of freedom
+//    of the denominator sum of squares.  If it is an output value, it will be
 //    searched for in the range [1.0, 1.0D+30].
 //
-//    Input/output, double *PNONC, the noncentrality parameter
-//    If this is an input value, it should be nonnegative.
+//    double *PNONC, the noncentrality parameter
 //    If it is an output value, it will be searched for in the range: [0,1.0D+4].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
 //    +2, if the answer appears to be higher than greatest search bound;
 //    +3, if P + Q /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -4108,7 +4078,7 @@ void cdfgam ( int *which, double *p, double *q, double *x, double *shape,
 //
 //  Purpose:
 //
-//    CDFGAM evaluates the CDF of the Gamma Distribution.
+//    cdfgam() evaluates the CDF of the Gamma Distribution.
 //
 //  Discussion:
 //
@@ -4125,7 +4095,7 @@ void cdfgam ( int *which, double *p, double *q, double *x, double *shape,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -4138,39 +4108,55 @@ void cdfgam ( int *which, double *p, double *q, double *x, double *shape,
 //    ACM Transactions on Mathematical Software,
 //    Volume 12, 1986, pages 377-393.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from X, SHAPE and SCALE;
 //    2: Calculate X from P, Q, SHAPE and SCALE;
 //    3: Calculate SHAPE from P, Q, X and SCALE;
 //    4: Calculate SCALE from P, Q, X and SHAPE.
 //
-//    Input/output, double *P, the integral from 0 to X of the
+//    double *P, the integral from 0 to X of the
 //    Gamma density.  If this is an input value, it should lie in the
 //    range: [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
+//    double *Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].  
+//
+//    double *X, the upper limit of integration of
+//    the Gamma density.  If this is an input value, it should lie in the
+//    range: [0, +infinity).  
+//
+//    double *SHAPE, the shape parameter of the
+//    Gamma density.  If this is an input value, it should lie in the range:
+//    (0, +infinity).  
+//
+//    double *SCALE, the scale parameter of the
+//    Gamma density.  If this is an input value, it should lie in the range
+//    (0, +infinity).  
+//
+//  Output:
+//
+//    double *P, the integral from 0 to X of the
+//    Gamma density.
+//
+//    double *Q, equal to 1-P.  If Q is an output value,
 //    it will lie in the range [0,1].
 //
-//    Input/output, double *X, the upper limit of integration of
-//    the Gamma density.  If this is an input value, it should lie in the
-//    range: [0, +infinity).  If it is an output value, it will lie in
+//    double *X, the upper limit of integration of
+//    the Gamma density.  If it is an output value, it will lie in
 //    the range: [0,1E300].
 //
-//    Input/output, double *SHAPE, the shape parameter of the
-//    Gamma density.  If this is an input value, it should lie in the range:
-//    (0, +infinity).  If it is an output value, it will be searched for
+//    double *SHAPE, the shape parameter of the
+//    Gamma density.  If it is an output value, it will be searched for
 //    in the range: [1.0D-300,1.0D+300].
 //
-//    Input/output, double *SCALE, the scale parameter of the
-//    Gamma density.  If this is an input value, it should lie in the range
-//    (0, +infinity).  If it is an output value, it will be searched for
+//    double *SCALE, the scale parameter of the
+//    Gamma density.  If it is an output value, it will be searched for
 //    in the range: (1.0D-300,1.0D+300].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
@@ -4179,7 +4165,7 @@ void cdfgam ( int *which, double *p, double *q, double *x, double *shape,
 //    +10, if the Gamma or inverse Gamma routine cannot compute the answer.
 //    This usually happens only for X and SHAPE very large (more than 1.0D+10.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -4400,7 +4386,7 @@ void cdfnbn ( int *which, double *p, double *q, double *s, double *xn,
 //
 //  Purpose:
 //
-//    CDFNBN evaluates the CDF of the Negative Binomial distribution
+//    cdfnbn() evaluates the CDF of the Negative Binomial distribution
 //
 //  Discussion:
 //
@@ -4422,7 +4408,7 @@ void cdfnbn ( int *which, double *p, double *q, double *s, double *xn,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -4434,42 +4420,60 @@ void cdfnbn ( int *which, double *p, double *q, double *s, double *xn,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.26.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int WHICH, indicates which argument is to be calculated
+//    int WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from F, S, PR and OMPR;
 //    2: Calculate F from P, Q, S, PR and OMPR;
 //    3: Calculate S from P, Q, F, PR and OMPR;
 //    4: Calculate PR and OMPR from P, Q, F and S.
 //
-//    Input/output, double P, the cumulation from 0 to F of
-//    the negative binomial distribution.  If P is an input value, it
+//    double P, the cumulation from 0 to F of
+//    the negative binomial distribution.  It
 //    should lie in the range [0,1].
 //
-//    Input/output, double Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
-//    it will lie in the range [0,1].
+//    double Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].
 //
-//    Input/output, double F, the upper limit of cumulation of
+//    double F, the upper limit of cumulation of
 //    the binomial distribution.  There are F or fewer failures before
 //    the S-th success.  If this is an input value, it may lie in the
-//    range [0,+infinity), and if it is an output value, it will be searched
+//    range [0,+infinity).
+//
+//    double S, the number of successes.
+//    If this is an input value, it should lie in the range: [0, +infinity)..
+//
+//    double PR, the probability of success in each
+//    binomial trial.  It should lie in the
+//    range [0,1].
+//
+//    double OMPR, the value of (1-PR).
+//    It should lie in the range [0,1].
+//
+//  Output:
+//
+//    double P, the cumulation from 0 to F of
+//    the negative binomial distribution.
+//
+//    double Q, equal to 1-P.  If Q is an output value,
+//    it will lie in the range [0,1].
+//
+//    double F, the upper limit of cumulation of
+//    the binomial distribution.  If it is an output value, it will be searched
 //    for in the range [0,1.0D+300].
 //
-//    Input/output, double S, the number of successes.
-//    If this is an input value, it should lie in the range: [0, +infinity).
+//    double S, the number of successes.
 //    If it is an output value, it will be searched for in the range:
 //    [0, 1.0D+300].
 //
-//    Input/output, double PR, the probability of success in each
-//    binomial trial.  Whether an input or output value, it should lie in the
+//    double PR, the probability of success in each
+//    binomial trial.  It should lie in the
 //    range [0,1].
 //
-//    Input/output, double OMPR, the value of (1-PR).  Whether an
-//    input or output value, it should lie in the range [0,1].
+//    double OMPR, the value of (1-PR).  It should lie in the range [0,1].
 //
-//    Output, int STATUS, reports the status of the computation.
+//    int STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
@@ -4477,7 +4481,7 @@ void cdfnbn ( int *which, double *p, double *q, double *s, double *xn,
 //    +3, if P + Q /= 1;
 //    +4, if PR + OMPR /= 1.
 //
-//    Output, double BOUND, is only defined if STATUS is nonzero.
+//    double BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -4767,7 +4771,7 @@ void cdfnor ( int *which, double *p, double *q, double *x, double *mean,
 //
 //  Purpose:
 //
-//    CDFNOR evaluates the CDF of the Normal distribution.
+//    cdfnor() evaluates the CDF of the Normal distribution.
 //
 //  Discussion:
 //
@@ -4787,7 +4791,7 @@ void cdfnor ( int *which, double *p, double *q, double *x, double *mean,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -4810,40 +4814,56 @@ void cdfnor ( int *which, double *p, double *q, double *x, double *mean,
 //    Marcel Dekker, NY, 1980,
 //    QA276.4  K46
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from X, MEAN and SD;
 //    2: Calculate X from P, Q, MEAN and SD;
 //    3: Calculate MEAN from P, Q, X and SD;
 //    4: Calculate SD from P, Q, X and MEAN.
 //
-//    Input/output, double *P, the integral from -infinity to X
-//    of the Normal density.  If this is an input or output value, it will
+//    double *P, the integral from -infinity to X
+//    of the Normal density.  It will
 //    lie in the range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
-//    it will lie in the range [0,1].
+//    double *Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].
 //
-//    Input/output, double *X, the upper limit of integration of
+//    double *X, the upper limit of integration of
 //    the Normal density.
 //
-//    Input/output, double *MEAN, the mean of the Normal density.
+//    double *MEAN, the mean of the Normal density.
 //
-//    Input/output, double *SD, the standard deviation of the
+//    double *SD, the standard deviation of the
 //    Normal density.  If this is an input value, it should lie in the
 //    range (0,+infinity).
 //
-//    Output, int *STATUS, the status of the calculation.
+//  Output:
+//
+//    double *P, the integral from -infinity to X
+//    of the Normal density.  It will
+//    lie in the range [0,1].
+//
+//    double *Q, equal to 1-P.  If Q is an output value,
+//    it will lie in the range [0,1].
+//
+//    double *X, the upper limit of integration of
+//    the Normal density.
+//
+//    double *MEAN, the mean of the Normal density.
+//
+//    double *SD, the standard deviation of the
+//    Normal density.  
+//
+//    int *STATUS, the status of the calculation.
 //    0, if calculation completed correctly;
 //    -I, if input parameter number I is out of range;
 //    1, if answer appears to be lower than lowest search bound;
 //    2, if answer appears to be higher than greatest search bound;
 //    3, if P + Q /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -4966,7 +4986,7 @@ void cdfpoi ( int *which, double *p, double *q, double *s, double *xlam,
 //
 //  Purpose:
 //
-//    CDFPOI evaluates the CDF of the Poisson distribution.
+//    cdfpoi() evaluates the CDF of the Poisson distribution.
 //
 //  Discussion:
 //
@@ -4982,7 +5002,7 @@ void cdfpoi ( int *which, double *p, double *q, double *s, double *xlam,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -4994,40 +5014,54 @@ void cdfpoi ( int *which, double *p, double *q, double *s, double *xlam,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.4.21.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1: Calculate P and Q from S and XLAM;
 //    2: Calculate A from P, Q and XLAM;
 //    3: Calculate XLAM from P, Q and S.
 //
-//    Input/output, double *P, the cumulation from 0 to S of the
-//    Poisson density.  Whether this is an input or output value, it will
+//    double *P, the cumulation from 0 to S of the
+//    Poisson density.  It will
 //    lie in the range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
+//    double *Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].
+//
+//    double *S, the upper limit of cumulation of
+//    the Poisson CDF.  If this is an input value, it should lie in
+//    the range: [0, +infinity).
+//
+//    double *XLAM, the mean of the Poisson
+//    distribution.  If this is an input value, it should lie in the range
+//    [0, +infinity).
+//
+//  Output:
+//
+//    double *P, the cumulation from 0 to S of the
+//    Poisson density.  It will
+//    lie in the range [0,1].
+//
+//    double *Q, equal to 1-P.  If Q is an output value,
 //    it will lie in the range [0,1].
 //
-//    Input/output, double *S, the upper limit of cumulation of
-//    the Poisson CDF.  If this is an input value, it should lie in
-//    the range: [0, +infinity).  If it is an output value, it will be
+//    double *S, the upper limit of cumulation of
+//    the Poisson CDF.  If it is an output value, it will be
 //    searched for in the range: [0,1.0D+300].
 //
-//    Input/output, double *XLAM, the mean of the Poisson
-//    distribution.  If this is an input value, it should lie in the range
-//    [0, +infinity).  If it is an output value, it will be searched for
+//    double *XLAM, the mean of the Poisson
+//    distribution.  If it is an output value, it will be searched for
 //    in the range: [0,1E300].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
 //    +2, if the answer appears to be higher than greatest search bound;
 //    +3, if P + Q /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -5224,7 +5258,7 @@ void cdft ( int *which, double *p, double *q, double *t, double *df,
 //
 //  Purpose:
 //
-//    CDFT evaluates the CDF of the T distribution.
+//    cdft() evaluates the CDF of the T distribution.
 //
 //  Discussion:
 //
@@ -5244,7 +5278,7 @@ void cdft ( int *which, double *p, double *q, double *t, double *df,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -5256,40 +5290,54 @@ void cdft ( int *which, double *p, double *q, double *t, double *df,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.27.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *WHICH, indicates which argument is to be calculated
+//    int *WHICH, indicates which argument is to be calculated
 //    from the others.
 //    1 : Calculate P and Q from T and DF;
 //    2 : Calculate T from P, Q and DF;
 //    3 : Calculate DF from P, Q and T.
 //
-//    Input/output, double *P, the integral from -infinity to T of
-//    the T-density.  Whether an input or output value, this will lie in the
+//    double *P, the integral from -infinity to T of
+//    the T-density.  This will lie in the
 //    range [0,1].
 //
-//    Input/output, double *Q, equal to 1-P.  If Q is an input
-//    value, it should lie in the range [0,1].  If Q is an output value,
+//    double *Q, equal to 1-P.  If Q is an input
+//    value, it should lie in the range [0,1].
+//
+//    double *T, the upper limit of integration of
+//    the T-density.  If this is an input value, it may have any value.
+//
+//    double *DF, the number of degrees of freedom
+//    of the T distribution.  If this is an input value, it should lie
+//    in the range: (0 , +infinity).
+//
+//  Output:
+//
+//    double *P, the integral from -infinity to T of
+//    the T-density.  This will lie in the
+//    range [0,1].
+//
+//    double *Q, equal to 1-P.  If Q is an output value,
 //    it will lie in the range [0,1].
 //
-//    Input/output, double *T, the upper limit of integration of
-//    the T-density.  If this is an input value, it may have any value.
+//    double *T, the upper limit of integration of
+//    the T-density.
 //    It it is an output value, it will be searched for in the range
 //    [ -1.0D+30, 1.0D+30 ].
 //
-//    Input/output, double *DF, the number of degrees of freedom
-//    of the T distribution.  If this is an input value, it should lie
-//    in the range: (0 , +infinity).  If it is an output value, it will be
+//    double *DF, the number of degrees of freedom
+//    of the T distribution.  If it is an output value, it will be
 //    searched for in the range: [1, 1.0D+10].
 //
-//    Output, int *STATUS, reports the status of the computation.
+//    int *STATUS, reports the status of the computation.
 //     0, if the calculation completed correctly;
 //    -I, if the input parameter number I is out of range;
 //    +1, if the answer appears to be lower than lowest search bound;
 //    +2, if the answer appears to be higher than greatest search bound;
 //    +3, if P + Q /= 1.
 //
-//    Output, double *BOUND, is only defined if STATUS is nonzero.
+//    double *BOUND, is only defined if STATUS is nonzero.
 //    If STATUS is negative, then this is the value exceeded by parameter I.
 //    if STATUS is 1 or 2, this is the search bound that was exceeded.
 //
@@ -5480,7 +5528,7 @@ void chi_noncentral_cdf_values ( int *n_data, double *x, double *lambda,
 //
 //  Purpose:
 //
-//    CHI_NONCENTRAL_CDF_VALUES returns values of the noncentral chi CDF.
+//    chi_noncentral_cdf_values() returns values of the noncentral chi CDF.
 //
 //  Discussion:
 //
@@ -5492,7 +5540,7 @@ void chi_noncentral_cdf_values ( int *n_data, double *x, double *lambda,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -5509,20 +5557,24 @@ void chi_noncentral_cdf_values ( int *n_data, double *x, double *lambda,
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *LAMBDA, the noncentrality parameter.
+//    double *LAMBDA, the noncentrality parameter.
 //
-//    Output, int *DF, the number of degrees of freedom.
+//    int *DF, the number of degrees of freedom.
 //
-//    Output, double *CDF, the noncentral chi CDF.
+//    double *CDF, the noncentral chi CDF.
 //
 {
 # define N_MAX 27
@@ -5602,7 +5654,7 @@ void chi_square_cdf_values ( int *n_data, int *a, double *x, double *fx )
 //
 //  Purpose:
 //
-//    CHI_SQUARE_CDF_VALUES returns some values of the Chi-Square CDF.
+//    chi_square_cdf_values() returns some values of the Chi-Square CDF.
 //
 //  Discussion:
 //
@@ -5614,7 +5666,7 @@ void chi_square_cdf_values ( int *n_data, int *a, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -5635,18 +5687,22 @@ void chi_square_cdf_values ( int *n_data, int *a, double *x, double *fx )
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, int *A, the parameter of the function.
+//    int *A, the parameter of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 21
@@ -5705,7 +5761,7 @@ void cumbet ( double *x, double *y, double *a, double *b, double *cum,
 //
 //  Purpose:
 //
-//    CUMBET evaluates the cumulative incomplete beta distribution.
+//    cumbet() evaluates the cumulative incomplete beta distribution.
 //
 //  Discussion:
 //
@@ -5715,7 +5771,7 @@ void cumbet ( double *x, double *y, double *a, double *b, double *cum,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -5729,15 +5785,17 @@ void cumbet ( double *x, double *y, double *a, double *b, double *cum,
 //    ACM Transactions on Mathematical Software,
 //    Volume 18, Number 3, September 1992, pages 360-373.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the upper limit of integration.
+//    double *X, the upper limit of integration.
 //
-//    Input, double *Y, the value of 1-X.
+//    double *Y, the value of 1-X.
 //
-//    Input, double *A, *B, the parameters of the distribution.
+//    double *A, *B, the parameters of the distribution.
 //
-//    Output, double *CUM, *CCUM, the values of the cumulative
+//  Output:
+//
+//    double *CUM, *CCUM, the values of the cumulative
 //    density function and complementary cumulative density function.
 //
 {
@@ -5768,7 +5826,7 @@ void cumbin ( double *s, double *xn, double *pr, double *ompr,
 //
 //  Purpose:
 //
-//    CUMBIN evaluates the cumulative binomial distribution.
+//    cumbin() evaluates the cumulative binomial distribution.
 //
 //  Discussion:
 //
@@ -5777,7 +5835,7 @@ void cumbin ( double *s, double *xn, double *pr, double *ompr,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -5789,19 +5847,21 @@ void cumbin ( double *s, double *xn, double *pr, double *ompr,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.24.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *S, the upper limit of summation.
+//    double *S, the upper limit of summation.
 //
-//    Input, double *XN, the number of trials.
+//    double *XN, the number of trials.
 //
-//    Input, double *PR, the probability of success in one trial.
+//    double *PR, the probability of success in one trial.
 //
-//    Input, double *OMPR, equals ( 1 - PR ).
+//    double *OMPR, equals ( 1 - PR ).
 //
-//    Output, double *CUM, the cumulative binomial distribution.
+//  Output:
 //
-//    Output, double *CCUM, the complement of the cumulative
+//    double *CUM, the cumulative binomial distribution.
+//
+//    double *CCUM, the complement of the cumulative
 //    binomial distribution.
 //
 {
@@ -5829,26 +5889,28 @@ void cumchi ( double *x, double *df, double *cum, double *ccum )
 //
 //  Purpose:
 //
-//    CUMCHI evaluates the cumulative chi-square distribution.
+//    cumchi() evaluates the cumulative chi-square distribution.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the upper limit of integration.
+//    double *X, the upper limit of integration.
 //
-//    Input, double *DF, the degrees of freedom of the
+//    double *DF, the degrees of freedom of the
 //    chi-square distribution.
 //
-//    Output, double *CUM, the cumulative chi-square distribution.
+//  Output:
 //
-//    Output, double *CCUM, the complement of the cumulative
+//    double *CUM, the cumulative chi-square distribution.
+//
+//    double *CCUM, the complement of the cumulative
 //    chi-square distribution.
 //
 {
@@ -5870,7 +5932,7 @@ void cumchn ( double *x, double *df, double *pnonc, double *cum,
 //
 //  Purpose:
 //
-//    CUMCHN evaluates the cumulative noncentral chi-square distribution.
+//    cumchn() evaluates the cumulative noncentral chi-square distribution.
 //
 //  Discussion:
 //
@@ -5888,7 +5950,7 @@ void cumchn ( double *x, double *df, double *pnonc, double *cum,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6104,7 +6166,7 @@ void cumf ( double *f, double *dfn, double *dfd, double *cum, double *ccum )
 //
 //  Purpose:
 //
-//    CUMF evaluates the cumulative F distribution.
+//    cumf() evaluates the cumulative F distribution.
 //
 //  Discussion:
 //
@@ -6113,7 +6175,7 @@ void cumf ( double *f, double *dfn, double *dfd, double *cum, double *ccum )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6125,14 +6187,16 @@ void cumf ( double *f, double *dfn, double *dfd, double *cum, double *ccum )
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.28.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *F, the upper limit of integration.
+//    double *F, the upper limit of integration.
 //
-//    Input, double *DFN, *DFD, the number of degrees of
+//    double *DFN, *DFD, the number of degrees of
 //    freedom for the numerator and denominator.
 //
-//    Output, double *CUM, *CCUM, the value of the F CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the value of the F CDF and
 //    the complementary F CDF.
 //
 {
@@ -6186,7 +6250,7 @@ void cumfnc ( double *f, double *dfn, double *dfd, double *pnonc,
 //
 //  Purpose:
 //
-//    CUMFNC evaluates the cumulative noncentral F distribution.
+//    cumfnc() evaluates the cumulative noncentral F distribution.
 //
 //  Discussion:
 //
@@ -6208,7 +6272,7 @@ void cumfnc ( double *f, double *dfn, double *dfd, double *pnonc,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6220,18 +6284,20 @@ void cumfnc ( double *f, double *dfn, double *dfd, double *pnonc,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.16, 26.6.17, 26.6.18, 26.6.20.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *F, the upper limit of integration.
+//    double *F, the upper limit of integration.
 //
-//    Input, double *DFN, *DFD, the number of degrees of freedom
+//    double *DFN, *DFD, the number of degrees of freedom
 //    in the numerator and denominator.  Both DFN and DFD must be positive,
 //    and normally would be integers.  This routine requires that they
 //    be no less than 1.
 //
-//    Input, double *PNONC, the noncentrality parameter.
+//    double *PNONC, the noncentrality parameter.
 //
-//    Output, double *CUM, *CCUM, the noncentral F CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the noncentral F CDF and
 //    complementary CDF.
 //
 {
@@ -6352,7 +6418,7 @@ void cumgam ( double *x, double *a, double *cum, double *ccum )
 //
 //  Purpose:
 //
-//    CUMGAM evaluates the cumulative incomplete gamma distribution.
+//    cumgam() evaluates the cumulative incomplete gamma distribution.
 //
 //  Discussion:
 //
@@ -6367,20 +6433,22 @@ void cumgam ( double *x, double *a, double *cum, double *ccum )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the upper limit of integration.
+//    double *X, the upper limit of integration.
 //
-//    Input, double *A, the shape parameter of the incomplete
+//    double *A, the shape parameter of the incomplete
 //    Gamma distribution.
 //
-//    Output, double *CUM, *CCUM, the incomplete Gamma CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the incomplete Gamma CDF and
 //    complementary CDF.
 //
 {
@@ -6406,7 +6474,7 @@ void cumnbn ( double *s, double *xn, double *pr, double *ompr,
 //
 //  Purpose:
 //
-//    CUMNBN evaluates the cumulative negative binomial distribution.
+//    cumnbn() evaluates the cumulative negative binomial distribution.
 //
 //  Discussion:
 //
@@ -6421,7 +6489,7 @@ void cumnbn ( double *s, double *xn, double *pr, double *ompr,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6433,16 +6501,18 @@ void cumnbn ( double *s, double *xn, double *pr, double *ompr,
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.5.26.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *F, the number of failures.
+//    double *F, the number of failures.
 //
-//    Input, double *S, the number of successes.
+//    double *S, the number of successes.
 //
-//    Input, double *PR, *OMPR, the probability of success on
+//    double *PR, *OMPR, the probability of success on
 //    each binomial trial, and the value of (1-PR).
 //
-//    Output, double *CUM, *CCUM, the negative binomial CDF,
+//  Output:
+//
+//    double *CUM, *CCUM, the negative binomial CDF,
 //    and the complementary CDF.
 //
 {
@@ -6461,7 +6531,7 @@ void cumnor ( double *arg, double *result, double *ccum )
 //
 //  Purpose:
 //
-//    CUMNOR computes the cumulative normal distribution.
+//    cumnor() computes the cumulative normal distribution.
 //
 //  Discussion:
 //
@@ -6482,7 +6552,7 @@ void cumnor ( double *arg, double *result, double *ccum )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6506,11 +6576,13 @@ void cumnor ( double *arg, double *result, double *ccum )
 //    ACM Transactions on Mathematical Software,
 //    Volume 19, 1993, pages 22-32.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *ARG, the upper limit of integration.
+//    double *ARG, the upper limit of integration.
 //
-//    Output, double *CUM, *CCUM, the Normal density CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the Normal density CDF and
 //    complementary CDF.
 //
 //  Local:
@@ -6643,7 +6715,7 @@ void cumpoi ( double *s, double *xlam, double *cum, double *ccum )
 //
 //  Purpose:
 //
-//    CUMPOI evaluates the cumulative Poisson distribution.
+//    cumpoi() evaluates the cumulative Poisson distribution.
 //
 //  Discussion:
 //
@@ -6652,7 +6724,7 @@ void cumpoi ( double *s, double *xlam, double *cum, double *ccum )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6664,14 +6736,16 @@ void cumpoi ( double *s, double *xlam, double *cum, double *ccum )
 //    Handbook of Mathematical Functions,
 //    Formula 26.4.21.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *S, the upper limit of cumulation of the
+//    double *S, the upper limit of cumulation of the
 //    Poisson density function.
 //
-//    Input, double *XLAM, the mean of the Poisson distribution.
+//    double *XLAM, the mean of the Poisson distribution.
 //
-//    Output, double *CUM, *CCUM, the Poisson density CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the Poisson density CDF and
 //    complementary CDF.
 //
 {
@@ -6692,11 +6766,11 @@ void cumt ( double *t, double *df, double *cum, double *ccum )
 //
 //  Purpose:
 //
-//    CUMT evaluates the cumulative T distribution.
+//    cumt() evaluates the cumulative T distribution.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6708,14 +6782,16 @@ void cumt ( double *t, double *df, double *cum, double *ccum )
 //    Handbook of Mathematical Functions,
 //    Formula 26.5.27.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *T, the upper limit of integration.
+//    double *T, the upper limit of integration.
 //
-//    Input, double *DF, the number of degrees of freedom of
+//    double *DF, the number of degrees of freedom of
 //    the T distribution.
 //
-//    Output, double *CUM, *CCUM, the T distribution CDF and
+//  Output:
+//
+//    double *CUM, *CCUM, the T distribution CDF and
 //    complementary CDF.
 //
 {
@@ -6755,7 +6831,7 @@ double dbetrm ( double *a, double *b )
 //
 //  Purpose:
 //
-//    DBETRM computes the Sterling remainder for the complete beta function.
+//    dbetrm() computes the Sterling remainder for the complete beta function.
 //
 //  Discussion:
 //
@@ -6770,7 +6846,7 @@ double dbetrm ( double *a, double *b )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6809,11 +6885,11 @@ double dexpm1 ( double *x )
 //
 //  Purpose:
 //
-//    DEXPM1 evaluates the function EXP(X) - 1.
+//    dexpm1() evaluates the function EXP(X) - 1.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6879,7 +6955,7 @@ double dinvnr ( double *p, double *q )
 //
 //  Purpose:
 //
-//    DINVNR computes the inverse of the normal distribution.
+//    dinvnr() computes the inverse of the normal distribution.
 //
 //  Discussion:
 //
@@ -6891,7 +6967,7 @@ double dinvnr ( double *p, double *q )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6904,12 +6980,14 @@ double dinvnr ( double *p, double *q )
 //    Marcel Dekker, NY, 1980,
 //    QA276.4  K46
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *P, *Q, the probability, and the complementary
+//    double *P, *Q, the probability, and the complementary
 //    probability.
 //
-//    Output, double DINVNR, the argument X for which the
+//  Output:
+//
+//    double DINVNR, the argument X for which the
 //    Normal CDF has the value P.
 //
 {
@@ -6939,7 +7017,7 @@ S20:
     strtx = stvaln(&pp);
     xcur = strtx;
 //
-//  NEWTON INTERATIONS
+//  NEWTON ITERATIONS
 //
     for ( i = 1; i <= maxit; i++ )
     {
@@ -6975,7 +7053,7 @@ void dinvr ( int *status, double *x, double *fx,
 //
 //  Purpose:
 //
-//    DINVR bounds the zero of the function and invokes DZROR.
+//    dinvr() bounds the zero of the function and invokes DZROR.
 //
 //  Discussion:
 //
@@ -6985,7 +7063,7 @@ void dinvr ( int *status, double *x, double *fx,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -6999,11 +7077,18 @@ void dinvr ( int *status, double *x, double *fx,
 //    ACM Transactions on Mathematical Software,
 //    Volume 1, Number 4, pages 330-345, 1975.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int STATUS.  At the beginning of a zero finding
+//    int STATUS.  At the beginning of a zero finding
 //    problem, STATUS should be set to 0 and INVR invoked.  The value
 //    of parameters other than X will be ignored on this call.
+//
+//    double FX, the value of F(X) calculated by the user
+//    on the previous call, when INVR returned with STATUS = 1.
+//
+//  Output:
+//
+//    int STATUS.  
 //    If INVR needs the function to be evaluated, it will set STATUS to 1
 //    and return.  The value of the function should be set in FX and INVR
 //    again called without changing any of its other parameters.
@@ -7012,16 +7097,13 @@ void dinvr ( int *status, double *x, double *fx,
 //    If INVR cannot bound the function, it returns a negative STATUS and
 //    sets QLEFT and QHI.
 //
-//    Output, double X, the value at which F(X) is to be evaluated.
+//    double X, the value at which F(X) is to be evaluated.
 //
-//    Input, double FX, the value of F(X) calculated by the user
-//    on the previous call, when INVR returned with STATUS = 1.
-//
-//    Output, bool QLEFT, is defined only if QMFINV returns FALSE.  In that
+//    bool QLEFT, is defined only if QMFINV returns FALSE.  In that
 //    case, QLEFT is TRUE if the stepping search terminated unsucessfully
 //    at SMALL, and FALSE if the search terminated unsucessfully at BIG.
 //
-//    Output, bool QHI, is defined only if QMFINV returns FALSE.  In that
+//    bool QHI, is defined only if QMFINV returns FALSE.  In that
 //    case, it is TRUE if Y < F(X) at the termination of the search and FALSE
 //    if F(X) < Y.
 //
@@ -7039,7 +7121,7 @@ double dlanor ( double *x )
 //
 //  Purpose:
 //
-//    DLANOR evaluates the logarithm of the asymptotic Normal CDF.
+//    dlanor() evaluates the logarithm of the asymptotic Normal CDF.
 //
 //  Discussion:
 //
@@ -7050,7 +7132,7 @@ double dlanor ( double *x )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7062,12 +7144,14 @@ double dlanor ( double *x )
 //    Handbook of Mathematical Functions
 //    1966, Formula 26.2.12.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the value at which the Normal CDF is to be
+//    double *X, the value at which the Normal CDF is to be
 //    evaluated.  It is assumed that 5 <= abs ( X ).
 //
-//    Output, double DLANOR, the logarithm of the asymptotic
+//  Output:
+//
+//    double DLANOR, the logarithm of the asymptotic
 //    Normal CDF.
 //
 {
@@ -7107,7 +7191,7 @@ double dpmpar ( int *i )
 //
 //  Purpose:
 //
-//    DPMPAR provides machine constants for double precision arithmetic.
+//    dpmpar() provides machine constants for double precision arithmetic.
 //
 //  Discussion:
 //
@@ -7125,7 +7209,7 @@ double dpmpar ( int *i )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7184,7 +7268,7 @@ void dstinv ( double *zsmall, double *zbig, double *zabsst,
 //
 //  Purpose:
 //
-//    DSTINV seeks a value X such that F(X) = Y.
+//    dstinv() seeks a value X such that F(X) = Y.
 //
 //  Discussion:
 //
@@ -7197,7 +7281,7 @@ void dstinv ( double *zsmall, double *zbig, double *zabsst,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7269,7 +7353,7 @@ double dstrem ( double *z )
 //
 //  Purpose:
 //
-//    DSTREM computes the Sterling remainder ln ( Gamma ( Z ) ) - Sterling ( Z ).
+//    dstrem() computes the Sterling remainder ln ( Gamma ( Z ) ) - Sterling ( Z ).
 //
 //  Discussion:
 //
@@ -7288,18 +7372,20 @@ double dstrem ( double *z )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *Z, the value at which the Sterling
+//    double *Z, the value at which the Sterling
 //    remainder is to be calculated.  Z must be positive.
 //
-//    Output, double DSTREM, the Sterling remainder.
+//  Output:
+//
+//    double DSTREM, the Sterling remainder.
 //
 {
 # define hln2pi 0.91893853320467274178e0
@@ -7354,7 +7440,7 @@ void dstzr ( double *zxlo, double *zxhi, double *zabstl, double *zreltl )
 //
 //  Purpose:
 //
-//    DSTXR sets quantities needed by the zero finder.
+//    dstxr() sets quantities needed by the zero finder.
 //
 //  Discussion:
 //
@@ -7365,7 +7451,7 @@ void dstzr ( double *zxlo, double *zxhi, double *zabstl, double *zreltl )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7420,7 +7506,7 @@ double dt1 ( double *p, double *q, double *df )
 //
 //  Purpose:
 //
-//    DT1 computes an approximate inverse of the cumulative T distribution.
+//    dt1() computes an approximate inverse of the cumulative T distribution.
 //
 //  Discussion:
 //
@@ -7430,21 +7516,23 @@ double dt1 ( double *p, double *q, double *df )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *P, *Q, the value whose inverse from the
+//    double *P, *Q, the value whose inverse from the
 //    T distribution CDF is desired, and the value (1-P).
 //
-//    Input, double *DF, the number of degrees of freedom of the
+//    double *DF, the number of degrees of freedom of the
 //    T distribution.
 //
-//    Output, double DT1, the approximate value of X for which
+//  Output:
+//
+//    double DT1, the approximate value of X for which
 //    the T density CDF with DF degrees of freedom has value P.
 //
 {
@@ -7491,7 +7579,7 @@ void dzror ( int *status, double *x, double *fx, double *xlo,
 //
 //  Purpose:
 //
-//    DZROR seeks the zero of a function using reverse communication.
+//    dzror() seeks the zero of a function using reverse communication.
 //
 //  Discussion:
 //
@@ -7500,56 +7588,49 @@ void dzror ( int *status, double *x, double *fx, double *xlo,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//     STATUS <--> At the beginning of a zero finding problem, STATUS
-//                 should be set to 0 and ZROR invoked.  (The value
-//                 of other parameters will be ignored on this call.)
+//    int STATUS: At the beginning of a zero finding problem, STATUS
+//    should be set to 0 and ZROR invoked.  (The value
+//    of other parameters will be ignored on this call.)
 //
-//                 When ZROR needs the function evaluated, it will set
-//                 STATUS to 1 and return.  The value of the function
-//                 should be set in FX and ZROR again called without
-//                 changing any of its other parameters.
+//    double FX: The value of F(X) calculated when ZROR returns with
+//    STATUS = 1.
 //
-//                 When ZROR has finished without error, it will return
-//                 with STATUS 0.  In that case (XLO,XHI) bound the answe
+//  Output:
 //
-//                 If ZROR finds an error (which implies that F(XLO)-Y an
-//                 F(XHI)-Y have the same sign, it returns STATUS -1.  In
-//                 this case, XLO and XHI are undefined.
-//                         INTEGER STATUS
+//    int STATUS:
+//    When ZROR needs the function evaluated, it will set
+//    STATUS to 1 and return.  The value of the function
+//    should be set in FX and ZROR again called without
+//    changing any of its other parameters.
+//    When ZROR has finished without error, it will return
+//    with STATUS 0.  In that case (XLO,XHI) bound the answe
+//    If ZROR finds an error (which implies that F(XLO)-Y an
+//    F(XHI)-Y have the same sign, it returns STATUS -1.  In
+//    this case, XLO and XHI are undefined.
 //
-//     X <-- The value of X at which F(X) is to be evaluated.
-//                         DOUBLE PRECISION X
+//    double X: The value of X at which F(X) is to be evaluated.
 //
-//     FX --> The value of F(X) calculated when ZROR returns with
-//            STATUS = 1.
-//                         DOUBLE PRECISION FX
+//    double XLO: When ZROR returns with STATUS = 0, XLO bounds the
+//    interval in X containing the solution below.
 //
-//     XLO <-- When ZROR returns with STATUS = 0, XLO bounds the
-//             inverval in X containing the solution below.
-//                         DOUBLE PRECISION XLO
+//    double XHI: When ZROR returns with STATUS = 0, XHI bounds the
+//    interval in X containing the solution above.
 //
-//     XHI <-- When ZROR returns with STATUS = 0, XHI bounds the
-//             inverval in X containing the solution above.
-//                         DOUBLE PRECISION XHI
+//    logical QLEFT: .TRUE. if the stepping search terminated 
+//    unsucessfully at XLO.  If it is .FALSE. the search terminated
+//    unsucessfully at XHI.
 //
-//     QLEFT <-- .TRUE. if the stepping search terminated unsucessfully
-//                at XLO.  If it is .FALSE. the search terminated
-//                unsucessfully at XHI.
-//                    QLEFT is LOGICAL
-//
-//     QHI <-- .TRUE. if F(X) .GT. Y at the termination of the
-//              search and .FALSE. if F(X) < Y at the
-//              termination of the search.
-//                    QHI is LOGICAL
-//
+//    logical QHI: .TRUE. if F(X) .GT. Y at the termination of the
+//    search and .FALSE. if F(X) < Y at the
+//    termination of the search.
 //
 {
   E0001 ( 0, status, x, fx, xlo, xhi, qleft, qhi, NULL, NULL, NULL, NULL );
@@ -7567,11 +7648,11 @@ static void E0000 ( int IENTRY, int *status, double *x, double *fx,
 //
 //  Purpose:
 //
-//    E0000 is a reverse-communication zero bounder.
+//    e0000() is a reverse-communication zero bounder.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7791,11 +7872,11 @@ static void E0001 ( int IENTRY, int *status, double *x, double *fx,
 //
 //  Purpose:
 //
-//    E00001 is a reverse-communication zero finder.
+//    e00001() is a reverse-communication zero finder.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7968,7 +8049,7 @@ void erf_values ( int *n_data, double *x, double *fx )
 //
 //  Purpose:
 //
-//    ERF_VALUES returns some values of the ERF or "error" function.
+//    erf_values() returns some values of the ERF or "error" function.
 //
 //  Definition:
 //
@@ -7976,7 +8057,7 @@ void erf_values ( int *n_data, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -7992,16 +8073,20 @@ void erf_values ( int *n_data, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 21
@@ -8050,21 +8135,23 @@ double error_f ( double *x )
 //
 //  Purpose:
 //
-//    ERROR_F evaluates the error function ERF.
+//    error_f() evaluates the error function ERF.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the argument.
+//    double *X, the argument.
 //
-//    Output, double ERROR_F, the value of the error function at X.
+//  Output:
+//
+//    double ERROR_F, the value of the error function at X.
 //
 {
   double c = .564189583547756e0;
@@ -8133,11 +8220,11 @@ double error_fc ( int *ind, double *x )
 //
 //  Purpose:
 //
-//    ERROR_FC evaluates the complementary error function ERFC.
+//    error_fc() evaluates the complementary error function ERFC.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8262,11 +8349,11 @@ double esum ( int *mu, double *x )
 //
 //  Purpose:
 //
-//    ESUM evaluates exp ( MU + X ).
+//    esum() evaluates exp ( MU + X ).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8311,7 +8398,7 @@ double eval_pol ( double a[], int *n, double *x )
 //
 //  Purpose:
 //
-//    EVAL_POL evaluates a polynomial at X.
+//    eval_pol() evaluates a polynomial at X.
 //
 //  Discussion:
 //
@@ -8319,22 +8406,24 @@ double eval_pol ( double a[], int *n, double *x )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double A(0:N), coefficients of the polynomial.
+//    double A(0:N), coefficients of the polynomial.
 //
-//    Input, int *N, length of A.
+//    int *N, length of A.
 //
-//    Input, double *X, the point at which the polynomial
+//    double *X, the point at which the polynomial
 //    is to be evaluated.
 //
-//    Output, double EVAL_POL, the value of the polynomial at X.
+//  Output:
+//
+//    double EVAL_POL, the value of the polynomial at X.
 //
 {
   double devlpl;
@@ -8358,7 +8447,7 @@ double exparg ( int *l )
 //
 //  Purpose:
 //
-//    EXPARG returns the largest or smallest legal argument for EXP.
+//    exparg() returns the largest or smallest legal argument for EXP.
 //
 //  Discussion:
 //
@@ -8366,20 +8455,22 @@ double exparg ( int *l )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *L, indicates which limit is desired.
+//    int *L, indicates which limit is desired.
 //    If L = 0, then the largest positive argument for EXP is desired.
 //    Otherwise, the largest negative argument for EXP for which the
 //    result is nonzero is desired.
 //
-//    Output, double EXPARG, the desired value.
+//  Output:
+//
+//    double EXPARG, the desired value.
 //
 {
   int b;
@@ -8422,7 +8513,7 @@ void f_cdf_values ( int *n_data, int *a, int *b, double *x, double *fx )
 //
 //  Purpose:
 //
-//    F_CDF_VALUES returns some values of the F CDF test function.
+//    f_cdf_values() returns some values of the F CDF test function.
 //
 //  Discussion:
 //
@@ -8434,7 +8525,7 @@ void f_cdf_values ( int *n_data, int *a, int *b, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8455,18 +8546,22 @@ void f_cdf_values ( int *n_data, int *a, int *b, double *x, double *fx )
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, int *A, int *B, the parameters of the function.
+//    int *A, int *B, the parameters of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 20
@@ -8530,7 +8625,7 @@ void f_noncentral_cdf_values ( int *n_data, int *a, int *b, double *lambda,
 //
 //  Purpose:
 //
-//    F_NONCENTRAL_CDF_VALUES returns some values of the F CDF test function.
+//    f_noncentral_cdf_values() returns some values of the F CDF test function.
 //
 //  Discussion:
 //
@@ -8542,7 +8637,7 @@ void f_noncentral_cdf_values ( int *n_data, int *a, int *b, double *lambda,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8563,19 +8658,23 @@ void f_noncentral_cdf_values ( int *n_data, int *a, int *b, double *lambda,
 //    Fourth Edition,
 //    Wolfram Media / Cambridge University Press, 1999.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, int *A, int *B, double *LAMBDA, the
+//    int *A, int *B, double *LAMBDA, the
 //    parameters of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 22
@@ -8652,19 +8751,24 @@ double fifdint ( double a )
 //
 //  Purpose:
 //
-//    FIFDINT truncates a double number to an integer.
+//    fifdint() truncates a double number to an integer.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    double A, the number to be truncated
+//    double A, the number to be truncated.
+//
+//  Output:
+//
+//    double fifdint: the truncated value.
+//
 {
   double value;
 
@@ -8680,11 +8784,11 @@ double fifdmax1 ( double a, double b )
 //
 //  Purpose:
 //
-//    FIFDMAX1 returns the maximum of two numbers a and b
+//    fifdmax1() returns the maximum of two numbers a and b
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8720,11 +8824,11 @@ double fifdmin1 ( double a, double b )
 //
 //  Purpose:
 //
-//    FIFDMIN1 returns the minimum of two numbers.
+//    fifdmin1() returns the minimum of two numbers.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -8758,26 +8862,30 @@ double fifdsign ( double mag, double sign )
 //
 //  Purpose:
 //
-//    FIFDSIGN transfers the sign of the variable "sign" to the variable "mag"
+//    fifdsign() transfers the sign of the variable "sign" to the variable "mag"
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//  mag     -     magnitude
-//  sign    -     sign to be transfered
+//    double mag: the magnitude to be signed.
+//
+//    double sign: a quantity whose sign is to be given to mag.
+//
+//  Output:
+//
+//    double mag: now has the same sign as sign.
 //
 {
   if (mag < 0) mag = -mag;
   if (sign < 0) mag = -mag;
   return mag;
-
 }
 //****************************************************************************80
 
@@ -8787,19 +8895,23 @@ long fifidint ( double a )
 //
 //  Purpose:
 //
-//    FIFIDINT truncates a double number to a long integer
+//    fifidint() truncates a double number to a long integer
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//  a - number to be truncated
+//    double a: the number to be truncated.
+//
+//  Output:
+//
+//    double a: the truncated value.
 //
 {
   if ( a < 1.0 )
@@ -8819,20 +8931,25 @@ long fifmod ( long a, long b )
 //
 //  Purpose:
 //
-//    FIFMOD returns the modulo of a and b
+//    fifmod() returns the modulo of a and b
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//  a - numerator
-//  b - denominator
+//    a - numerator
+//
+//    b - denominator
+//
+//  Output:
+//
+//    long fifmod: the modulo of a and b.
 //
 {
   return ( a % b );
@@ -8845,7 +8962,7 @@ double fpser ( double *a, double *b, double *x, double *eps )
 //
 //  Purpose:
 //
-//    FPSER evaluates IX(A,B)(X) for very small B.
+//    fpser() evaluates IX(A,B)(X) for very small B.
 //
 //  Discussion:
 //
@@ -8859,22 +8976,24 @@ double fpser ( double *a, double *b, double *x, double *eps )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, parameters of the function.
+//    double *A, *B, parameters of the function.
 //
-//    Input, double *X, the point at which the function is to
+//    double *X, the point at which the function is to
 //    be evaluated.
 //
-//    Input, double *EPS, a tolerance.
+//    double *EPS, a tolerance.
 //
-//    Output, double FPSER, the value of IX(A,B)(X).
+//  Output:
+//
+//    double FPSER, the value of IX(A,B)(X).
 //
 {
   double an;
@@ -8920,19 +9039,19 @@ void ftnstop ( char *msg )
 //
 //  Purpose:
 //
-//    FTNSTOP prints a message to standard error and then exits.
+//    ftnstop() prints a message to standard error and then exits.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, char *MSG, the message to be printed.
+//    char *MSG, the message to be printed.
 //
 {
   printf ( "%s\n", msg );
@@ -8947,21 +9066,23 @@ double gam1 ( double *a )
 //
 //  Purpose:
 //
-//    GAM1 computes 1 / GAMMA(A+1) - 1 for -0.5 <= A <= 1.5
+//    gam1() computes 1 / GAMMA(A+1) - 1 for -0.5 <= A <= 1.5
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, forms the argument of the Gamma function.
+//    double *A, forms the argument of the Gamma function.
 //
-//    Output, double GAM1, the value of 1 / GAMMA ( A + 1 ) - 1.
+//  Output:
+//
+//    double GAM1, the value of 1 / GAMMA ( A + 1 ) - 1.
 //
 {
   double s1 = .273076135303957e+00;
@@ -9022,11 +9143,11 @@ void gamma_inc ( double *a, double *x, double *ans, double *qans, int *ind )
 //
 //  Purpose:
 //
-//    GAMMA_INC evaluates the incomplete gamma ratio functions P(A,X) and Q(A,X).
+//    gamma_inc() evaluates the incomplete gamma ratio functions P(A,X) and Q(A,X).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -9036,22 +9157,24 @@ void gamma_inc ( double *a, double *x, double *ans, double *qans, int *ind )
 //
 //    Alfred H Morris, Jr
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *X, the arguments of the incomplete
+//    double *A, *X, the arguments of the incomplete
 //    gamma ratio.  A and X must be nonnegative.  A and X cannot
 //    both be zero.
 //
-//    Output, double *ANS, *QANS.  On normal output,
+//    int *IND, indicates the accuracy request:
+//    0, as much accuracy as possible.
+//    1, to within 1 unit of the 6-th significant digit,
+//    otherwise, to within 1 unit of the 3rd significant digit.
+//
+//  Output:
+//
+//    double *ANS, *QANS.  On normal output,
 //    ANS = P(A,X) and QANS = Q(A,X).  However, ANS is set to 2 if
 //    A or X is negative, or both are 0, or when the answer is
 //    computationally indeterminate because A is extremely large
 //    and X is very close to A.
-//
-//    Input, int *IND, indicates the accuracy request:
-//    0, as much accuracy as possible.
-//    1, to within 1 unit of the 6-th significant digit,
-//    otherwise, to within 1 unit of the 3rd significant digit.
 //
 {
   double alog10 = 2.30258509299405e0;
@@ -9447,7 +9570,7 @@ void gamma_inc_inv ( double *a, double *x, double *x0, double *p, double *q,
 //
 //  Purpose:
 //
-//    GAMMA_INC_INV computes the inverse incomplete gamma ratio function.
+//    gamma_inc_inv() computes the inverse incomplete gamma ratio function.
 //
 //  Discussion:
 //
@@ -9459,7 +9582,7 @@ void gamma_inc_inv ( double *a, double *x, double *x0, double *p, double *q,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -9469,23 +9592,25 @@ void gamma_inc_inv ( double *a, double *x, double *x0, double *p, double *q,
 //
 //    Alfred H Morris, Jr
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, the parameter in the incomplete gamma
+//    double *A, the parameter in the incomplete gamma
 //    ratio.  A must be positive.
 //
-//    Output, double *X, the computed point for which the
-//    incomplete gamma functions have the values P and Q.
-//
-//    Input, double *X0, an optional initial approximation
+//    double *X0, an optional initial approximation
 //    for the solution X.  If the user does not want to supply an
 //    initial approximation, then X0 should be set to 0, or a negative
 //    value.
 //
-//    Input, double *P, *Q, the values of the incomplete gamma
+//    double *P, *Q, the values of the incomplete gamma
 //    functions, for which the corresponding argument is desired.
 //
-//    Output, int *IERR, error flag.
+//  Output:
+//
+//    double *X, the computed point for which the
+//    incomplete gamma functions have the values P and Q.
+//
+//    int *IERR, error flag.
 //    0, the solution was obtained. Iteration was not used.
 //    0 < K, The solution was obtained. IERR iterations were performed.
 //    -2, A <= 0
@@ -9812,7 +9937,7 @@ void gamma_inc_values ( int *n_data, double *a, double *x, double *fx )
 //
 //  Purpose:
 //
-//    GAMMA_INC_VALUES returns some values of the incomplete Gamma function.
+//    gamma_inc_values() returns some values of the incomplete Gamma function.
 //
 //  Discussion:
 //
@@ -9834,7 +9959,7 @@ void gamma_inc_values ( int *n_data, double *a, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -9850,18 +9975,22 @@ void gamma_inc_values ( int *n_data, double *a, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *A, the parameter of the function.
+//    double *A, the parameter of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 20
@@ -9916,21 +10045,23 @@ double gamma_ln1 ( double *a )
 //
 //  Purpose:
 //
-//    GAMMA_LN1 evaluates ln ( Gamma ( 1 + A ) ), for -0.2 <= A <= 1.25.
+//    gamma_ln1() evaluates ln ( Gamma ( 1 + A ) ), for -0.2 <= A <= 1.25.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, defines the argument of the function.
+//    double *A, defines the argument of the function.
 //
-//    Output, double GAMMA_LN1, the value of ln ( Gamma ( 1 + A ) ).
+//  Output:
+//
+//    double GAMMA_LN1, the value of ln ( Gamma ( 1 + A ) ).
 //
 {
   double p0 = .577215664901533e+00;
@@ -9984,11 +10115,11 @@ double gamma_log ( double *a )
 //
 //  Purpose:
 //
-//    GAMMA_LOG evaluates ln ( Gamma ( A ) ) for positive A.
+//    gamma_log() evaluates ln ( Gamma ( A ) ) for positive A.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -10006,12 +10137,14 @@ double gamma_log ( double *a )
 //    ACM Transactions on Mathematical Software,
 //    Volume 18, 1993, pages 360-373.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, the argument of the function.
+//    double *A, the argument of the function.
 //    A should be positive.
 //
-//    Output, double GAMMA_LOG, the value of ln ( Gamma ( A ) ).
+//  Output:
+//
+//    double GAMMA_LOG, the value of ln ( Gamma ( A ) ).
 //
 {
   double c0 = .833333333333333e-01;
@@ -10061,26 +10194,28 @@ void gamma_rat1 ( double *a, double *x, double *r, double *p, double *q,
 //
 //  Purpose:
 //
-//    GAMMA_RAT1 evaluates the incomplete gamma ratio functions P(A,X) and Q(A,X).
+//    gamma_rat1() evaluates the incomplete gamma ratio functions P(A,X) and Q(A,X).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *X, the parameters of the functions.
+//    double *A, *X, the parameters of the functions.
 //    It is assumed that A <= 1.
 //
-//    Input, double *R, the value exp(-X) * X^A / Gamma(A).
+//    double *R, the value exp(-X) * X^A / Gamma(A).
 //
-//    Output, double *P, *Q, the values of P(A,X) and Q(A,X).
+//    double *EPS, the tolerance.
 //
-//    Input, double *EPS, the tolerance.
+//  Output:
+//
+//    double *P, *Q, the values of P(A,X) and Q(A,X).
 //
 {
   int K2 = 0;
@@ -10199,7 +10334,7 @@ void gamma_values ( int *n_data, double *x, double *fx )
 //
 //  Purpose:
 //
-//    GAMMA_VALUES returns some values of the Gamma function.
+//    gamma_values() returns some values of the Gamma function.
 //
 //  Definition:
 //
@@ -10207,7 +10342,7 @@ void gamma_values ( int *n_data, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -10223,16 +10358,20 @@ void gamma_values ( int *n_data, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 18
@@ -10279,7 +10418,7 @@ double gamma_x ( double *a )
 //
 //  Purpose:
 //
-//    GAMMA_X evaluates the gamma function.
+//    gamma_x() evaluates the gamma function.
 //
 //  Discussion:
 //
@@ -10288,7 +10427,7 @@ double gamma_x ( double *a )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -10298,11 +10437,13 @@ double gamma_x ( double *a )
 //
 //    Alfred H Morris, Jr
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, the argument of the Gamma function.
+//    double *A, the argument of the Gamma function.
 //
-//    Output, double GAMMA_X, the value of the Gamma function.
+//  Output:
+//
+//    double GAMMA_X, the value of the Gamma function.
 //
 {
   double bot;
@@ -10445,7 +10586,7 @@ double gsumln ( double *a, double *b )
 //
 //  Purpose:
 //
-//    GSUMLN evaluates the function ln(Gamma(A + B)).
+//    gsumln() evaluates the function ln(Gamma(A + B)).
 //
 //  Discussion:
 //
@@ -10453,18 +10594,20 @@ double gsumln ( double *a, double *b )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *B, values whose sum is the argument of
+//    double *A, *B, values whose sum is the argument of
 //    the Gamma function.
 //
-//    Output, double GSUMLN, the value of ln(Gamma(A+B)).
+//  Output:
+//
+//    double GSUMLN, the value of ln(Gamma(A+B)).
 //
 {
   double gsumln,x,T1,T2;
@@ -10491,7 +10634,7 @@ int ipmpar ( int *i )
 //
 //  Purpose:
 //
-//    IPMPAR returns integer machine constants.
+//    ipmpar() returns integer machine constants.
 //
 //  Discussion:
 //
@@ -10537,7 +10680,7 @@ int ipmpar ( int *i )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -10551,11 +10694,13 @@ int ipmpar ( int *i )
 //    ACM Transactions on Mathematical Software,
 //    Volume 4, 1978, pages 176-188.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, int *I, the index of the desired constant.
+//    int *I, the index of the desired constant.
 //
-//    Output, int IPMPAR, the value of the desired constant.
+//  Output:
+//
+//    int IPMPAR, the value of the desired constant.
 //
 {
   int imach[11];
@@ -10947,7 +11092,7 @@ void negative_binomial_cdf_values ( int *n_data, int *f, int *s, double *p,
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11060,11 +11205,11 @@ void normal_cdf_values ( int *n_data, double *x, double *fx )
 //
 //  Purpose:
 //
-//    NORMAL_CDF_VALUES returns some values of the Normal CDF.
+//    normal_cdf_values() returns some values of the Normal CDF.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11080,14 +11225,18 @@ void normal_cdf_values ( int *n_data, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.  
+//
+//  Output:
+//
+//    int *N_DATA: On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
 //    Output double *FX, the value of the function.
 //
@@ -11137,7 +11286,7 @@ void poisson_cdf_values ( int *n_data, double *a, int *x, double *fx )
 //
 //  Purpose:
 //
-//    POISSON_CDF_VALUES returns some values of the Poisson CDF.
+//    poisson_cdf_values() returns some values of the Poisson CDF.
 //
 //  Discussion:
 //
@@ -11146,7 +11295,7 @@ void poisson_cdf_values ( int *n_data, double *a, int *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11166,18 +11315,22 @@ void poisson_cdf_values ( int *n_data, double *a, int *x, double *fx )
 //    CRC Standard Mathematical Tables and Formulae,
 //    30th Edition, CRC Press, 1996, pages 653-658.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.
+//
+//  Output:
+//
+//    int *N_DATA:  On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *A, the parameter of the function.
+//    double *A, the parameter of the function.
 //
-//    Output, int *X, the argument of the function.
+//    int *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 21
@@ -11235,7 +11388,7 @@ double psi ( double *xx )
 //
 //  Purpose:
 //
-//    PSI evaluates the psi or digamma function, d/dx ln(gamma(x)).
+//    psi() evaluates the psi or digamma function, d/dx ln(gamma(x)).
 //
 //  Discussion:
 //
@@ -11245,7 +11398,7 @@ double psi ( double *xx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11258,11 +11411,13 @@ double psi ( double *xx )
 //    Mathematics of Computation,
 //    Volume 27, 1973, pages 123-127.
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *XX, the argument of the psi function.
+//    double *XX, the argument of the psi function.
 //
-//    Output, double PSI, the value of the psi function.  PSI
+//  Output:
+//
+//    double PSI, the value of the psi function.  PSI
 //    is assigned the value 0 when the psi function is undefined.
 //
 {
@@ -11417,7 +11572,7 @@ void psi_values ( int *n_data, double *x, double *fx )
 //
 //  Purpose:
 //
-//    PSI_VALUES returns some values of the Psi or Digamma function.
+//    psi_values() returns some values of the Psi or Digamma function.
 //
 //  Discussion:
 //
@@ -11429,7 +11584,7 @@ void psi_values ( int *n_data, double *x, double *fx )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11445,16 +11600,20 @@ void psi_values ( int *n_data, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.  
+//
+//  Output:
+//
+//    int *N_DATA: On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 11
@@ -11499,21 +11658,23 @@ double rcomp ( double *a, double *x )
 //
 //  Purpose:
 //
-//    RCOMP evaluates exp(-X) * X^A / Gamma(A).
+//    rcomp() evaluates exp(-X) * X^A / Gamma(A).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *A, *X, arguments of the quantity to be computed.
+//    double *A, *X, arguments of the quantity to be computed.
 //
-//    Output, double RCOMP, the value of exp(-X) * X^A / Gamma(A).
+//  Output:
+//
+//    double RCOMP, the value of exp(-X) * X^A / Gamma(A).
 //
 //  Local:
 //
@@ -11550,21 +11711,23 @@ double rexp ( double *x )
 //
 //  Purpose:
 //
-//    REXP evaluates the function EXP(X) - 1.
+//    rexp() evaluates the function EXP(X) - 1.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double REXP, the value of EXP(X)-1.
+//  Output:
+//
+//    double REXP, the value of EXP(X)-1.
 //
 {
   double p1 = .914041914819518e-09;
@@ -11595,21 +11758,23 @@ double rlog ( double *x )
 //
 //  Purpose:
 //
-//    RLOG computes  X - 1 - LN(X).
+//    rlog() computes  X - 1 - LN(X).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double RLOG, the value of the function.
+//  Output:
+//
+//    double RLOG, the value of the function.
 //
 {
   double a = .566749439387324e-01;
@@ -11660,21 +11825,23 @@ double rlog1 ( double *x )
 //
 //  Purpose:
 //
-//    RLOG1 evaluates the function X - ln ( 1 + X ).
+//    rlog1() evaluates the function X - ln ( 1 + X ).
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
 //    14 February 2021
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *X, the argument.
+//    double *X, the argument.
 //
-//    Output, double RLOG1, the value of X - ln ( 1 + X ).
+//  Output:
+//
+//    double RLOG1, the value of X - ln ( 1 + X ).
 //
 {
   double a = .566749439387324e-01;
@@ -11725,11 +11892,11 @@ void student_cdf_values ( int *n_data, int *a, double *x, double *fx )
 //
 //  Purpose:
 //
-//    STUDENT_CDF_VALUES returns some values of the Student CDF.
+//    student_cdf_values() returns some values of the Student CDF.
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11745,18 +11912,22 @@ void student_cdf_values ( int *n_data, int *a, double *x, double *fx )
 //    Handbook of Mathematical Functions,
 //    US Department of Commerce, 1964.
 //
-//  Parameters:
+//  Input:
 //
-//    Input/output, int *N_DATA.  The user sets N_DATA to 0 before the
-//    first call.  On each call, the routine increments N_DATA by 1, and
+//    int *N_DATA.  The user sets N_DATA to 0 before the
+//    first call.  
+//
+//  Output:
+//
+//    int *N_DATA: On each call, the routine increments N_DATA by 1, and
 //    returns the corresponding data; when there is no more data, the
 //    output value of N_DATA will be 0 again.
 //
-//    Output, int *A, the parameter of the function.
+//    int *A, the parameter of the function.
 //
-//    Output, double *X, the argument of the function.
+//    double *X, the argument of the function.
 //
-//    Output, double *FX, the value of the function.
+//    double *FX, the value of the function.
 //
 {
 # define N_MAX 13
@@ -11809,7 +11980,7 @@ double stvaln ( double *p )
 //
 //  Purpose:
 //
-//    STVALN provides starting values for the inverse of the normal distribution.
+//    stvaln() provides starting values for the inverse of the normal distribution.
 //
 //  Discussion:
 //
@@ -11820,7 +11991,7 @@ double stvaln ( double *p )
 //
 //  Licensing:
 //
-//    This code is distributed under the GNU LGPL license. 
+//    This code is distributed under the MIT license. 
 //
 //  Modified:
 //
@@ -11833,12 +12004,14 @@ double stvaln ( double *p )
 //    Marcel Dekker, NY, 1980, page 95,
 //    QA276.4  K46
 //
-//  Parameters:
+//  Input:
 //
-//    Input, double *P, the probability whose normal deviate
+//    double *P, the probability whose normal deviate
 //    is sought.
 //
-//    Output, double STVALN, the normal deviate whose probability
+//  Output:
+//
+//    double STVALN, the normal deviate whose probability
 //    is P.
 //
 {
@@ -11866,46 +12039,5 @@ S20:
     stvaln = sign*stvaln;
     return stvaln;
 }
-//****************************************************************************80
 
-void timestamp ( )
 
-//****************************************************************************80
-//
-//  Purpose:
-//
-//    TIMESTAMP prints the current YMDHMS date as a time stamp.
-//
-//  Example:
-//
-//    31 May 2001 09:45:54 AM
-//
-//  Licensing:
-//
-//    This code is distributed under the GNU LGPL license. 
-//
-//  Modified:
-//
-//    24 September 2003
-//
-//  Author:
-//
-//    John Burkardt
-//
-{
-# define TIME_SIZE 40
-
-  static char time_buffer[TIME_SIZE];
-  const struct tm *tm;
-  time_t now;
-
-  now = time ( NULL );
-  tm = localtime ( &now );
-
-  strftime ( time_buffer, TIME_SIZE, "%d %B %Y %I:%M:%S %p", tm );
-
-  printf ( "%s\n", time_buffer );
-
-  return;
-# undef TIME_SIZE
-}
