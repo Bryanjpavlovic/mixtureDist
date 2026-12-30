@@ -115,6 +115,8 @@ class mixtureModel{
         std::vector<int> rm_correlated_components(double cutoff, std::set<int>& protect);
         std::vector<int> rm_correlated_components(double cutoff=0.0);
         double corr(int i, int j);
+        double corr(int i, int j,
+            const std::vector<double>& observation_weights);
 
         void print() const;
     

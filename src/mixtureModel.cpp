@@ -1053,6 +1053,71 @@ double mixtureModel::corr(int i, int j){
     return r;
 }
 
+/**
+ * Compute weighted Pearson's r between two responsibility columns.
+ * Observation weights are the same normalized weights used by EM; their
+ * absolute scale is irrelevant because it cancels from the correlation.
+ */
+double mixtureModel::corr(int i, int j,
+    const vector<double>& observation_weights){
+    if (n_obs == -1 || responsibility_matrix == NULL){
+        fprintf(stderr, "ERROR: must initialize & fit data first\n");
+        exit(1);
+    }
+    if (i < 0 || i > n_components - 1){
+        fprintf(stderr, "ERROR: component %d out of range with %d components\n", i, n_components);
+        exit(1);
+    }
+    if (j < 0 || j > n_components - 1){
+        fprintf(stderr, "ERROR: component %d out of range with %d components\n", j, n_components);
+        exit(1);
+    }
+    if (observation_weights.size() != (size_t)n_obs){
+        fprintf(stderr,
+            "ERROR: observation-weight length %zu does not match %d observations\n",
+            observation_weights.size(), n_obs);
+        exit(1);
+    }
+    double total_weight = 0.0;
+    double mean_i = 0.0;
+    double mean_j = 0.0;
+    for (int k = 0; k < n_obs; ++k){
+        double weight = observation_weights[k];
+        if (!isfinite(weight) || weight < 0.0){
+            fprintf(stderr,
+                "ERROR: observation weights must be finite and nonnegative\n");
+            exit(1);
+        }
+        total_weight += weight;
+        mean_i += weight * responsibility_matrix[k][i];
+        mean_j += weight * responsibility_matrix[k][j];
+    }
+    if (!isfinite(total_weight) || total_weight <= 0.0){
+        fprintf(stderr, "ERROR: observation weights must have positive total weight\n");
+        exit(1);
+    }
+    mean_i /= total_weight;
+    mean_j /= total_weight;
+
+    double num = 0.0;
+    double denom_i = 0.0;
+    double denom_j = 0.0;
+    for (int k = 0; k < n_obs; ++k){
+        double w = observation_weights[k];
+        double x_i = responsibility_matrix[k][i] - mean_i;
+        double x_j = responsibility_matrix[k][j] - mean_j;
+
+        num += w * x_i * x_j;
+        denom_i += w * x_i * x_i;
+        denom_j += w * x_j * x_j;
+    }
+    if (denom_i <= 0.0 || denom_j <= 0.0){
+        return 0;
+    }
+    double r = num / sqrt(denom_i*denom_j);
+    return isfinite(r) ? r : 0.0;
+}
+
 std::vector<int> mixtureModel::rm_correlated_components(double cutoff){
     set<int> p;
     return rm_correlated_components(cutoff, p);
