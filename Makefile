@@ -13,6 +13,8 @@ all: lib/libmixturedist.so lib/libmixturedist.a
 
 OBJS=build/functions.o build/cdflib.o build/incbeta.o build/asa152.o
 
+.PHONY: all install clean
+
 $(OBJS) build/mixtureModel.o build/mixtureDist.o: | build
 lib/libmixturedist.so lib/libmixturedist.a: | lib
 
