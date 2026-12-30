@@ -895,7 +895,7 @@ double mixtureModel::compute_loglik(const vector<vector<double> >& obs, vector<d
                 row_sum += pow(2, ll_row[j] - ll_row_max);
             }
         }
-        loglik += log2(row_sum) + ll_row_max;
+        loglik += obs_weights[i] * (log2(row_sum) + ll_row_max);
         if (isinf(loglik)){
             fprintf(stderr, "LL inf\n");
             fprintf(stderr, "row sum %f\n", row_sum);
