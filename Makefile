@@ -46,9 +46,7 @@ build/incbeta.o: src/incbeta/incbeta.c src/incbeta/incbeta.h
 	$(CCOMP) -Wall -Wshadow -O2 -fPIC -D_REENTRANT -c src/incbeta/incbeta.c -o build/incbeta.o
 
 clean:
-	rm build/*.o
-	rm lib/*.so
-	rm lib/*.a
+	rm -f build/*.o lib/*.so lib/*.a
 
 install: | $(PREFIX)/lib $(PREFIX)/include/mixtureDist
 	cp lib/*.so $(PREFIX)/lib
