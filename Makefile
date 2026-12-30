@@ -49,12 +49,12 @@ clean:
 	rm -f build/*.o lib/*.so lib/*.a
 
 install: all | $(PREFIX)/lib $(PREFIX)/include/mixtureDist
-	cp lib/*.so $(PREFIX)/lib
-	cp lib/*.a $(PREFIX)/lib
-	cp src/*.h $(PREFIX)/include/mixtureDist
+	cp lib/*.so "$(PREFIX)/lib/"
+	cp lib/*.a "$(PREFIX)/lib/"
+	cp src/*.h "$(PREFIX)/include/mixtureDist/"
 
 $(PREFIX)/lib:
-	mkdir -p $(PREFIX)/lib
+	mkdir -p "$(PREFIX)/lib"
 
 $(PREFIX)/include/mixtureDist:
-	mkdir -p $(PREFIX)/include/mixtureDist
+	mkdir -p "$(PREFIX)/include/mixtureDist"
