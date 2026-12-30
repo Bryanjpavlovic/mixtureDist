@@ -70,7 +70,7 @@ void mixtureModel::init_responsibility_matrix(int n_obs){
     
     this->responsibility_matrix = new double*[this->n_obs];
     for (int i = 0; i < this->n_obs; ++i){
-        this->responsibility_matrix[i] = new double[this->n_components];
+        this->responsibility_matrix[i] = new double[this->n_components]();
     }
     
 }
