@@ -13,6 +13,12 @@ all: lib/libmixturedist.so lib/libmixturedist.a
 
 OBJS=build/functions.o build/cdflib.o build/incbeta.o build/asa152.o
 
+$(OBJS) build/mixtureModel.o build/mixtureDist.o: | build
+lib/libmixturedist.so lib/libmixturedist.a: | lib
+
+build lib:
+	mkdir -p "$@"
+
 lib/libmixturedist.so: build/mixtureModel.o build/mixtureDist.o $(OBJS)
 	$(CCOMP) $(IFLAGS) $(LFLAGS) -shared -o lib/libmixturedist.so $(OBJS) build/mixtureDist.o build/mixtureModel.o -lstdc++
 
