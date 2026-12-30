@@ -382,6 +382,9 @@ void mixtureModel::E_step(const vector<vector<double> >& obs, vector<double>& ob
     }
     for (int i = 0; i < n_sites; ++i){
         if (obs_weights[i] == 0.0){
+            for (int j = 0; j < n_components; ++j){
+                responsibility_matrix[i][j] = 0.0;
+            }
             continue;
         }
         double rowsum = 0;
