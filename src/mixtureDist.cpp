@@ -181,7 +181,7 @@ double mixtureDist::ll_betabinom(const vector<double>& input,
     int n_inputs, 
     const vector<double>& params){
     // input 1 is k (successes), input 2 is n (total) 
-    return dbetabin(input[start_idx+1], input[start_idx], params[0], params[1]); 
+    return dbetabin(input[start_idx], input[start_idx+1], params[0], params[1]);
 }
 
 bool mixtureDist::update_betabinom(const vector<double>& means,
