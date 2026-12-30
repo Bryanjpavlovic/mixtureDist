@@ -447,48 +447,53 @@ void mixtureDist::register_dist(string name, int n_inputs, int n_params, bool nc
  * Set up pre-set distributions, whenever a new class member is created
  */
 void mixtureDist::auto_register(){
-    if (mixtureDist::registered_n_inputs.count("poisson") == 0){    
-        mixtureDist::register_dist("poisson", 1, 1, false, mixtureDist::ll_poisson, mixtureDist::update_poisson);
-    }
-    if (mixtureDist::registered_n_inputs.count("gamma") == 0){
-        mixtureDist::register_dist("gamma", 1, 2, false, mixtureDist::ll_gamma, mixtureDist::update_gamma);
-    }
-    if (mixtureDist::registered_n_inputs.count("beta") == 0){
-        mixtureDist::register_dist("beta", 1, 2, false, mixtureDist::ll_beta, mixtureDist::update_beta);
-    }
-    if (mixtureDist::registered_n_inputs.count("gauss") == 0){
-        mixtureDist::register_dist("gauss", 1, 2, false, mixtureDist::ll_gauss, mixtureDist::update_gauss);
-    }
-    if (mixtureDist::registered_n_inputs.count("normal") == 0){
-        mixtureDist::register_dist("normal", 1, 2, false, mixtureDist::ll_gauss, mixtureDist::update_gauss);
-    }
-    if (mixtureDist::registered_n_inputs.count("binomial") == 0){
-        mixtureDist::register_dist("binomial", 2, 1, false, mixtureDist::ll_binom, mixtureDist::update_binom);
-    }
-    if (mixtureDist::registered_n_inputs.count("betabinomial") == 0){
-        mixtureDist::register_dist("betabinomial", 2, 2, true, mixtureDist::ll_betabinom, mixtureDist::update_betabinom);
-    }
-    if (mixtureDist::registered_n_inputs.count("negative_binomial") == 0){
-        mixtureDist::register_dist("negative_binomial", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
-    }
-    if (mixtureDist::registered_n_inputs.count("negbinom") == 0){
-        mixtureDist::register_dist("negbinom", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
-    }
-    if (mixtureDist::registered_n_inputs.count("negbin") == 0){
-        mixtureDist::register_dist("negbin", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
-    }
-    if (mixtureDist::registered_n_inputs.count("multinomial") == 0){
-        mixtureDist::register_dist("multinomial", -1, -1, false, mixtureDist::ll_multinom, mixtureDist::update_multinom);
-    }
-    if (mixtureDist::registered_n_inputs.count("uniform") == 0){
-        mixtureDist::register_dist("uniform", -1, -1, false, mixtureDist::ll_uniform, mixtureDist::update_uniform);
-    }
-    if (mixtureDist::registered_n_inputs.count("2dgauss") == 0){
-        mixtureDist::register_dist("2dgauss", 2, 5, true, mixtureDist::ll_2dgauss, mixtureDist::update_2dgauss);
-    }
-    if (mixtureDist::registered_n_inputs.count("exponential") == 0){
-        mixtureDist::register_dist("exponential", 1, 1, false, mixtureDist::ll_exp, mixtureDist::update_exp);
-    }
+    // C++11 guarantees that built-in registration runs once across threads.
+    static const bool presets_registered = [](){
+        if (mixtureDist::registered_n_inputs.count("poisson") == 0){
+            mixtureDist::register_dist("poisson", 1, 1, false, mixtureDist::ll_poisson, mixtureDist::update_poisson);
+        }
+        if (mixtureDist::registered_n_inputs.count("gamma") == 0){
+            mixtureDist::register_dist("gamma", 1, 2, false, mixtureDist::ll_gamma, mixtureDist::update_gamma);
+        }
+        if (mixtureDist::registered_n_inputs.count("beta") == 0){
+            mixtureDist::register_dist("beta", 1, 2, false, mixtureDist::ll_beta, mixtureDist::update_beta);
+        }
+        if (mixtureDist::registered_n_inputs.count("gauss") == 0){
+            mixtureDist::register_dist("gauss", 1, 2, false, mixtureDist::ll_gauss, mixtureDist::update_gauss);
+        }
+        if (mixtureDist::registered_n_inputs.count("normal") == 0){
+            mixtureDist::register_dist("normal", 1, 2, false, mixtureDist::ll_gauss, mixtureDist::update_gauss);
+        }
+        if (mixtureDist::registered_n_inputs.count("binomial") == 0){
+            mixtureDist::register_dist("binomial", 2, 1, false, mixtureDist::ll_binom, mixtureDist::update_binom);
+        }
+        if (mixtureDist::registered_n_inputs.count("betabinomial") == 0){
+            mixtureDist::register_dist("betabinomial", 2, 2, true, mixtureDist::ll_betabinom, mixtureDist::update_betabinom);
+        }
+        if (mixtureDist::registered_n_inputs.count("negative_binomial") == 0){
+            mixtureDist::register_dist("negative_binomial", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
+        }
+        if (mixtureDist::registered_n_inputs.count("negbinom") == 0){
+            mixtureDist::register_dist("negbinom", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
+        }
+        if (mixtureDist::registered_n_inputs.count("negbin") == 0){
+            mixtureDist::register_dist("negbin", 1, 2, false, mixtureDist::ll_negbin, mixtureDist::update_negbin);
+        }
+        if (mixtureDist::registered_n_inputs.count("multinomial") == 0){
+            mixtureDist::register_dist("multinomial", -1, -1, false, mixtureDist::ll_multinom, mixtureDist::update_multinom);
+        }
+        if (mixtureDist::registered_n_inputs.count("uniform") == 0){
+            mixtureDist::register_dist("uniform", -1, -1, false, mixtureDist::ll_uniform, mixtureDist::update_uniform);
+        }
+        if (mixtureDist::registered_n_inputs.count("2dgauss") == 0){
+            mixtureDist::register_dist("2dgauss", 2, 5, true, mixtureDist::ll_2dgauss, mixtureDist::update_2dgauss);
+        }
+        if (mixtureDist::registered_n_inputs.count("exponential") == 0){
+            mixtureDist::register_dist("exponential", 1, 1, false, mixtureDist::ll_exp, mixtureDist::update_exp);
+        }
+        return true;
+    }();
+    (void)presets_registered;
 }
 
 mixtureDist::mixtureDist(){
