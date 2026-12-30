@@ -1,6 +1,6 @@
 SHELL=bash
-COMP=g++
-CCOMP=gcc
+COMP ?= $(CXX)
+CCOMP ?= $(CC)
 PREFIX ?=/usr/local
 FLAGS=-std=c++11 --std=gnu++11 -fPIC -D_REENTRANT -O3
 IFLAGS=-I$(PREFIX)/include
@@ -17,7 +17,7 @@ lib/libmixturedist.so: build/mixtureModel.o build/mixtureDist.o $(OBJS)
 	$(CCOMP) $(IFLAGS) $(LFLAGS) -shared -o lib/libmixturedist.so $(OBJS) build/mixtureDist.o build/mixtureModel.o -lstdc++
 
 lib/libmixturedist.a: build/mixtureModel.o build/mixtureDist.o $(OBJS)
-	ar rcs lib/libmixturedist.a build/mixtureModel.o build/mixtureDist.o $(OBJS)
+	$(AR) rcs lib/libmixturedist.a build/mixtureModel.o build/mixtureDist.o $(OBJS)
 
 build/mixtureModel.o: src/mixtureModel.cpp src/mixtureModel.h src/mixtureDist.h build/mixtureDist.o
 	$(COMP) $(FLAGS) $(IFLAGS) -c src/mixtureModel.cpp -o build/mixtureModel.o
