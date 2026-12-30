@@ -1080,7 +1080,7 @@ std::vector<int> mixtureModel::rm_correlated_components(double cutoff, set<int>&
         set<int> pnew;
         for (set<int>::iterator p = protect.begin(); p != protect.end(); ++p){
             if (*p > *it){
-                pnew.insert(*p--);
+                pnew.insert(*p - 1);
             }
             else{
                 pnew.insert(*p);
@@ -1200,7 +1200,7 @@ std::vector<int> mixtureModel::rm_correlated_components(double cutoff, set<int>&
             set<int> pnew;
             for (set<int>::iterator p = protect.begin(); p != protect.end(); ++p){
                 if (*p > maxposcomp){
-                    pnew.insert(*p--);
+                    pnew.insert(*p - 1);
                 }
                 else{
                     pnew.insert(*p);
